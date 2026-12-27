@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurasi. — Daftar Rekomendasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600;1,9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="recommendations">
+  <div class="container">
+    <header>
+      <a href="index.html" class="logo" style="background: var(--burgundy); border-radius: 12px; padding: 8px 14px;">
+        <img src="logo.png" alt="Daftar Rekomendasi" style="height: 64px; max-width: 100%; object-fit: contain; display: block;" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="btn btn-primary">Rekomendasi</a>
+        <a href="radio.html" class="btn btn-pink">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="6.5" cy="6.5" r="2.2" />
+            <path d="M8.3 6.1L18.4 2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="19.5" cy="2.2" r="2.2" />
+            <rect x="2" y="8" width="20" height="14" rx="3" />
+            <rect x="4.5" y="10.5" width="8" height="4.5" fill="#FCF297" />
+            <rect x="14" y="10.5" width="5.5" height="4.5" fill="#FCF297" />
+            <rect x="4.8" y="16.5" width="1.6" height="4" rx="0.8" fill="#FCF297" />
+            <rect x="7.4" y="16.5" width="1.6" height="4" rx="0.8" fill="#FCF297" />
+            <rect x="10" y="16.5" width="1.6" height="4" rx="0.8" fill="#FCF297" />
+            <circle cx="16.8" cy="18.5" r="2.5" fill="#FCF297" />
+            <circle cx="16.8" cy="18.5" r="1.1" fill="#6B050F" />
+          </svg>
+          Radio
+        </a>
+        <button id="openModalBtn" class="btn btn-yellow">+ Tambah</button>
+        <div id="authArea" style="display:flex; gap:8px; align-items:center;">
+          <button id="loginBtn" class="btn btn-pink">Masuk</button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari judul, catatan, atau kreator..." />
+      </div>
+      <button id="favFilterBtn" class="chip">Favorit Saja</button>
+    </section>
+
+    <section class="filter-row">
+      <button id="reloadFeedBtn" class="chip">Muat ulang rekomendasi</button>
+      <button id="nearbyBtn" class="chip">Kuliner terdekat</button>
+      <button id="shareAllBtn" class="chip">Bagikan Semua</button>
+      <a class="chip" style="text-decoration: none;" href="https://m.21cineplex.com" target="_blank" rel="noopener">Jadwal XXI ↗</a>
+      <a class="chip" style="text-decoration: none;" href="https://www.cgv.id" target="_blank" rel="noopener">Jadwal CGV ↗</a>
+      <a class="chip" style="text-decoration: none;" href="https://cinepolis.co.id" target="_blank" rel="noopener">Jadwal Cinépolis ↗</a>
+    </section>
+
+    <section class="filter-row" id="categoryChips"></section>
+    <main class="grid" id="recGrid"></main>
+  </div>
+
+  <footer style="text-align:center; margin: 40px auto 20px; font-size:0.8rem; opacity:0.8;">
+    Suka aplikasi ini?
+    <a href="https://sociabuzz.com/kurasiweb/tribe" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">
+      Traktir kopi ☕
+    </a>
+  </footer>
+
+  <!-- Modal Tambah Rekomendasi -->
+  <div class="modal-backdrop" id="recModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Tambah Rekomendasi</h2>
+        <button class="btn" id="closeModalBtn">Tutup</button>
+      </div>
+      <form id="recForm">
+        <div class="form-group">
+          <label for="recCategory">Kategori</label>
+          <select id="recCategory" required>
+            <option value="Film & Serial">Film & Serial (Otomatis XXI/TVMaze)</option>
+            <option value="Musik">Musik (Otomatis iTunes API)</option>
+            <option value="Kuliner">Kuliner (Otomatis OpenStreetMap)</option>
+            <option value="Buku & Komik">Novel / Buku (Otomatis Gramedia/OpenLibrary)</option>
+            <option value="Lainnya">Lainnya (Manual)</option>
+          </select>
+        </div>
+        <div class="api-box" id="apiSearchBox" style="display: none;">
+          <label id="apiLabel">Cari Otomatis</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="apiQuery" placeholder="Ketik kata kunci..." />
+            <button type="button" class="btn btn-primary" id="apiSearchBtn">Cari</button>
+          </div>
+          <div id="apiStatus" style="font-size: 0.8rem; font-weight: 700; margin-top: 6px;"></div>
+          <div class="api-results" id="apiResults"></div>
+        </div>
+        <div class="form-group">
+          <label for="recTitle">Judul / Nama *</label>
+          <input type="text" id="recTitle" required placeholder="Contoh: Spirited Away / Mie Ayam..." />
+        </div>
+        <div class="form-group">
+          <label for="recCreator">Kreator / Artis / Penulis / Lokasi</label>
+          <input type="text" id="recCreator" placeholder="Opsional" />
+        </div>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-picker" id="starPicker">
+            <button type="button" class="star-btn" data-val="1">1 ★</button>
+            <button type="button" class="star-btn" data-val="2">2 ★</button>
+            <button type="button" class="star-btn" data-val="3">3 ★</button>
+            <button type="button" class="star-btn" data-val="4">4 ★</button>
+            <button type="button" class="star-btn active" data-val="5">5 ★</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="recNote">Catatan / Review Singkat *</label>
+          <textarea id="recNote" rows="3" required placeholder="Kenapa kamu merekomendasikan ini?"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="recCover">URL Gambar / Sampul (Opsional)</label>
+          <input type="url" id="recCover" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="recLink">Tautan / Google Maps (Opsional)</label>
+          <input type="url" id="recLink" placeholder="https://..." />
+        </div>
+        <input type="hidden" id="recPreviewUrl" />
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Simpan Rekomendasi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Auth -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Masuk / Daftar</h2>
+        <button class="btn" id="closeAuthModalBtn">Tutup</button>
+      </div>
+      <div class="form-group">
+        <button class="btn btn-primary" id="googleLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Google</button>
+        <button class="btn btn-pink" id="facebookLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Facebook</button>
+        <button class="btn btn-yellow" id="discordLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Discord</button>
+        <div style="text-align:center; font-weight:700; margin: 8px 0;">— atau —</div>
+        <form id="emailAuthForm">
+          <div class="form-group">
+            <label for="authEmail">Email</label>
+            <input type="email" id="authEmail" required placeholder="email@contoh.com" />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 karakter" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Masuk / Daftar dengan Email</button>
+        </form>
+        <div id="authStatus" style="font-size:0.8rem; font-weight:700; margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Profil -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Profil Saya</h2>
+        <button class="btn" id="closeProfileModalBtn">Tutup</button>
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="profileUsername">Username *</label>
+          <input type="text" id="profileUsername" required placeholder="username kamu" />
+        </div>
+        <div class="form-group">
+          <label for="profileBio">Bio</label>
+          <textarea id="profileBio" rows="2" placeholder="Cerita singkat tentang kamu..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="profileAvatar">URL Avatar (opsional)</label>
+          <input type="url" id="profileAvatar" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Simpan Profil</button>
+      </form>
+      <button class="btn btn-yellow" id="logoutBtn" style="width:100%; justify-content:center; margin-top:10px;">Keluar</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurasi. — Radio Kurasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600;1,9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="radio">
+  <div class="container">
+    <header>
+      <a href="index.html" class="logo" style="background: var(--burgundy); border-radius: 12px; padding: 8px 14px;">
+        <img src="logo.png" alt="Daftar Rekomendasi" style="height: 64px; max-width: 100%; object-fit: contain; display: block;" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="btn btn-pink">Rekomendasi</a>
+        <a href="radio.html" class="btn btn-primary">Radio</a>
+        <button id="openStationModalBtn" class="btn btn-yellow">+ Stasiun</button>
+        <div id="authArea" style="display:flex; gap:8px; align-items:center;">
+          <button id="loginBtn" class="btn btn-pink">Masuk</button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="radio-deck">
+      <div class="radio-top">
+        <div class="on-air" id="onAirBadge">
+          <span class="dot"></span>
+          <span id="onAirText">STANDBY</span>
+        </div>
+        <span id="stationMoodBadge" class="badge">Adult Contemporary</span>
+      </div>
+
+      <div class="tuner-screen">
+        <div>
+          <div class="freq" id="stationFreq">101.0 FM</div>
+          <h2 id="stationName" style="font-size: 1.5rem; margin-top: 4px;">Jak FM</h2>
+          <p id="stationDesc" style="font-size: 0.9rem; opacity: 0.9; margin-top: 4px;">Radio Jakarta, 101 FM.</p>
+        </div>
+        <div class="eq" id="equalizer">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="radio-controls">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn" id="prevStationBtn">◀ Prev</button>
+          <button class="btn btn-primary" id="playToggleBtn">▶ Putar</button>
+          <button class="btn" id="nextStationBtn">Next ▶</button>
+        </div>
+        <div class="volume-box">
+          <span>Volume</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.35" />
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-row" id="moodChips"></section>
+    <section class="filter-row" id="regionChips"></section>
+    <section class="grid" id="stationGrid"></section>
+  </div>
+
+  <footer style="text-align:center; margin: 40px auto 20px; font-size:0.8rem; opacity:0.8;">
+    Suka aplikasi ini?
+    <a href="https://sociabuzz.com/kurasiweb/tribe" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">
+      Traktir kopi ☕
+    </a>
+  </footer>
+
+  <!-- Modal Tambah Stasiun -->
+  <div class="modal-backdrop" id="stationModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Tambah Stasiun Radio</h2>
+        <button class="btn" id="closeStationModalBtn">Tutup</button>
+      </div>
+      <form id="stationForm">
+        <div class="form-group">
+          <label for="stName">Nama Stasiun *</label>
+          <input type="text" id="stName" required placeholder="Contoh: Malam Minggu Indie" />
+        </div>
+        <div class="form-group">
+          <label for="stFreq">Frekuensi *</label>
+          <input type="text" id="stFreq" required placeholder="Contoh: 101.4 FM" />
+        </div>
+        <div class="form-group">
+          <label for="stMood">Mood / Genre</label>
+          <select id="stMood">
+            <option value="Pop Hits">Pop Hits</option>
+            <option value="Adult Contemporary">Adult Contemporary</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stRegion">Wilayah</label>
+          <select id="stRegion">
+            <option value="JABODETABEK">JABODETABEK</option>
+            <option value="JABAR">JABAR</option>
+            <option value="JATENG">JATENG</option>
+            <option value="JATIM">JATIM</option>
+            <option value="JOGJA">JOGJA</option>
+            <option value="BALI">BALI</option>
+            <option value="SUMATERA">SUMATERA</option>
+            <option value="KALIMANTAN">KALIMANTAN</option>
+            <option value="SULAWESI">SULAWESI</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stDesc">Deskripsi Singkat *</label>
+          <input type="text" id="stDesc" required placeholder="Suasana stasiun..." />
+        </div>
+        <div class="form-group">
+          <label for="stUrl">Link Streaming (m3u8 / mp3) *</label>
+          <input type="url" id="stUrl" required pattern="https://.*" placeholder="https://.../playlist.m3u8" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Simpan Stasiun
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Auth & Profil (sama seperti index.html) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Masuk / Daftar</h2>
+        <button class="btn" id="closeAuthModalBtn">Tutup</button>
+      </div>
+      <div class="form-group">
+        <button class="btn btn-primary" id="googleLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Google</button>
+        <button class="btn btn-pink" id="facebookLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Facebook</button>
+        <button class="btn btn-yellow" id="discordLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Discord</button>
+        <div style="text-align:center; font-weight:700; margin: 8px 0;">— atau —</div>
+        <form id="emailAuthForm">
+          <div class="form-group">
+            <label for="authEmail">Email</label>
+            <input type="email" id="authEmail" required placeholder="email@contoh.com" />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 karakter" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Masuk / Daftar dengan Email</button>
+        </form>
+        <div id="authStatus" style="font-size:0.8rem; font-weight:700; margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Profil Saya</h2>
+        <button class="btn" id="closeProfileModalBtn">Tutup</button>
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="profileUsername">Username *</label>
+          <input type="text" id="profileUsername" required placeholder="username kamu" />
+        </div>
+        <div class="form-group">
+          <label for="profileBio">Bio</label>
+          <textarea id="profileBio" rows="2" placeholder="Cerita singkat tentang kamu..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="profileAvatar">URL Avatar (opsional)</label>
+          <input type="url" id="profileAvatar" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Simpan Profil</button>
+      </form>
+      <button class="btn btn-yellow" id="logoutBtn" style="width:100%; justify-content:center; margin-top:10px;">Keluar</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
