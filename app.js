@@ -2,8 +2,8 @@ const REC_STORAGE_KEY = 'kurasi_recommendations_v1';
 const ST_STORAGE_KEY = 'kurasi_radio_stations_v2';
 
 const SUPABASE_URL = 'https://jlfdfieedcmopyqyitqz.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsZmRmaWVlZGNtb3B5cXlpdHF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODM5MDEsImV4cCI6MjExMzg1OTkwMX0.ajbJ4f3SZzJbgv1G3zh2sF_0Fd2HOHMRhRxpsN5eSfQ';
-const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1586663262366343188/Jt8IVoyDA_S0d1HrS4IARFAflXAkjFu8AVuwFU6A1ypJ9vx7PVYxLq4bfJrlvHYTovsx';
+const SUPABASE_ANON_KEY = 'ISI_DENGAN_ANON_KEY_SUPABASE_ANDA';
+const DISCORD_WEBHOOK_URL = 'ISI_DENGAN_DISCORD_WEBHOOK_URL';
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
@@ -20,7 +20,7 @@ let authInitialized = false;
 
 const MIN_ITEMS = 20;
 
-const CATEGORIES = ['Semua', 'Film & Serial', 'Musik', 'Kuliner', 'Buku & Komik', 'Lainnya'];
+const CATEGORIES = ['Semua', 'Film & Serial', 'Musik', 'Kuliner', 'Buku & Komik', 'Tempat Liburan', 'Lainnya'];
 const MOODS = ['Semua', 'Pop Hits', 'Adult Contemporary', 'Lainnya'];
 const REGIONS = ['Semua', 'JABODETABEK', 'JABAR', 'JATENG', 'JATIM', 'JOGJA', 'BALI', 'SUMATERA', 'KALIMANTAN', 'SULAWESI', 'Lainnya'];
 
@@ -219,6 +219,10 @@ function getCategoryIcon(cat) {
     case 'Buku & Komik':
       return `<svg class="icon" viewBox="0 0 24 24" fill="currentColor">
         <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v16H7.5A2.5 2.5 0 0 0 5 20.5v-16zm2.5 0V15H18V4H7.5z"/>
+      </svg>`;
+    case 'Tempat Liburan':
+      return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>
       </svg>`;
     default:
       return `<svg class="icon" viewBox="0 0 24 24" fill="currentColor">
@@ -605,6 +609,10 @@ function initRecommendationsPage() {
       apiBox.style.display = 'block';
       apiLabel.textContent = 'Cari Tempat Makan (OpenStreetMap)';
       apiQuery.placeholder = 'Contoh: bakmi Jakarta, sate Senayan...';
+    } else if (val === 'Tempat Liburan') {
+      apiBox.style.display = 'block';
+      apiLabel.textContent = 'Cari Hotel / Tempat Liburan (Traveloka · Supabase)';
+      apiQuery.placeholder = 'Contoh: Bali, Jakarta, Kuta...';
     } else {
       apiBox.style.display = 'none';
     }
@@ -698,6 +706,42 @@ function initRecommendationsPage() {
     if (!res.ok) throw new Error('Supabase Gramedia search HTTP ' + res.status);
     const list = await res.json();
     return (Array.isArray(list) ? list : []).map(mapGramedia);
+  }
+
+  async function getTravelokaPlaces() {
+    const url = `${SUPABASE_URL}/rest/v1/traveloka_places?select=*&order=id.asc&limit=100`;
+    const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
+    if (!res.ok) throw new Error('Supabase Traveloka HTTP ' + res.status);
+    const list = await res.json();
+    return (Array.isArray(list) ? list : []).slice(0, MIN_ITEMS).map(p => {
+      const meta = [];
+      if (p.price) meta.push(`Rp${p.price}`);
+      if (p.rating) meta.push(`★ ${p.rating}`);
+      if (p.star_rating) meta.push(`${p.star_rating}★ Hotel`);
+      return {
+        title: p.name || 'Hotel Traveloka',
+        creator: p.location || 'Traveloka',
+        note: [p.promotion, ...meta].filter(Boolean).join(' · ') || 'Rekomendasi tempat liburan.',
+        cover: p.cover || '',
+        link: p.link || 'https://www.traveloka.com',
+        promo: Boolean(p.promotion)
+      };
+    });
+  }
+
+  async function searchTraveloka(query) {
+    const q = query.trim(); if (!q) return [];
+    const url = `${SUPABASE_URL}/rest/v1/traveloka_places?select=*&name=ilike.%25${encodeURIComponent(q)}%25&limit=20`;
+    const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
+    if (!res.ok) throw new Error('Supabase Traveloka search HTTP ' + res.status);
+    const list = await res.json();
+    return (Array.isArray(list) ? list : []).map(p => ({
+      title: p.name || 'Hotel Traveloka',
+      creator: p.location || 'Traveloka',
+      note: [p.promotion, p.price ? `Rp${p.price}` : ''].filter(Boolean).join(' · ') || 'Tempat liburan.',
+      cover: p.cover || '',
+      link: p.link || 'https://www.traveloka.com'
+    }));
   }
 
   async function searchWikiFilms(query) {
@@ -873,6 +917,12 @@ function initRecommendationsPage() {
         }
         if (id !== searchId) return;
         showResults(items.slice(0, 20));
+      } else if (cat === 'Tempat Liburan') {
+        try {
+          const items = await searchTraveloka(query);
+          if (id !== searchId) return;
+          showResults(items.slice(0, 20));
+        } catch (e) { console.warn('Traveloka search gagal:', e.message); }
       }
     } catch (e) {
       if (id !== searchId) return;
@@ -978,7 +1028,8 @@ function initRecommendationsPage() {
           link: d.key ? `https://openlibrary.org${d.key}` : ''
         }));
       } catch { return []; }
-    }
+    },
+    'Tempat Liburan': getTravelokaPlaces
   };
 
   async function searchNearby({ latitude, longitude }) {
@@ -1009,7 +1060,7 @@ function initRecommendationsPage() {
       }
       if (run !== feedRun) return;
       feed = feed.concat(items.map((item, i) => ({
-        ...item, id: `auto-${c}-${i}`, category, auto: true, favorite: false, promo: false
+        ...item, id: `auto-${c}-${i}`, category, auto: true, favorite: false, promo: Boolean(item.promo)
       })));
       renderGrid();
     });
