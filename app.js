@@ -371,6 +371,13 @@ async function shareAll(recs, onlyFav) {
 
 /* === REKOMENDASI === */
 function initRecommendationsPage() {
+  // Bersihkan cache feed versi lama agar 20 item baru langsung dimuat
+  try {
+    Object.keys(localStorage)
+      .filter(k => k.startsWith('kurasi_feed_v1_'))
+      .forEach(k => localStorage.removeItem(k));
+  } catch {}
+
   let recs = loadList(REC_STORAGE_KEY, DEFAULT_RECS);
   let activeCategory = 'Semua', onlyFav = false, searchQuery = '', selectedRating = 5;
   let currentAudio = null, playingUrl = '', searchId = 0, feed = [], feedRun = 0, myPosition = null;
@@ -909,11 +916,13 @@ function initRecommendationsPage() {
   function loadFeed() {
     const run = ++feedRun; feed = [];
     Object.entries(FEED_SOURCES).forEach(async ([category, source], c) => {
-      const key = 'kurasi_feed_v1_' + category;
+      const key = 'kurasi_feed_v2_' + category;
       let items;
       try {
         const cache = JSON.parse(localStorage.getItem(key));
-        if (cache && Date.now() - cache.time < 86400000) items = cache.items;
+        if (cache && Date.now() - cache.time < 86400000 && Array.isArray(cache.items) && cache.items.length >= MIN_ITEMS) {
+          items = cache.items;
+        }
       } catch {}
       if (!items) {
         try { items = (await source()).slice(0, MIN_ITEMS); } catch (e) { console.warn(category, 'feed gagal:', e.message); return; }
