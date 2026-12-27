@@ -1,7 +1,6 @@
 const REC_STORAGE_KEY = 'kurasi_recommendations_v1';
 const ST_STORAGE_KEY = 'kurasi_radio_stations_v2';
 
-// === KONFIGURASI ===
 const SUPABASE_URL = 'https://jlfdfieedcmopyqyitqz.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsZmRmaWVlZGNtb3B5cXlpdHF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODM5MDEsImV4cCI6MjExMzg1OTkwMX0.ajbJ4f3SZzJbgv1G3zh2sF_0Fd2HOHMRhRxpsN5eSfQ';
 const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1586663262366343188/Jt8IVoyDA_S0d1HrS4IARFAflXAkjFu8AVuwFU6A1ypJ9vx7PVYxLq4bfJrlvHYTovsx';
