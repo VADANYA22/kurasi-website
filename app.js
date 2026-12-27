@@ -371,7 +371,6 @@ async function shareAll(recs, onlyFav) {
 
 /* === REKOMENDASI === */
 function initRecommendationsPage() {
-  // Bersihkan cache feed versi lama agar 20 item baru langsung dimuat
   try {
     Object.keys(localStorage)
       .filter(k => k.startsWith('kurasi_feed_v1_'))
@@ -560,7 +559,7 @@ function initRecommendationsPage() {
     const list = await res.json();
     const seen = new Set(); const unique = [];
     for (const m of (Array.isArray(list) ? list : [])) {
-      const key = (m.title || '').toLowerCase();
+      const key = (m.title || '').trim().toLowerCase();
       if (!key || seen.has(key)) continue;
       seen.add(key); unique.push(m);
       if (unique.length >= MIN_ITEMS) break;
@@ -582,7 +581,7 @@ function initRecommendationsPage() {
     const list = await res.json();
     const seen = new Set(); const unique = [];
     for (const m of (Array.isArray(list) ? list : [])) {
-      const key = (m.title || '').toLowerCase();
+      const key = (m.title || '').trim().toLowerCase();
       if (!key || seen.has(key)) continue;
       seen.add(key); unique.push(m);
     }
@@ -616,7 +615,7 @@ function initRecommendationsPage() {
     const list = await res.json();
     const seen = new Set(); const unique = [];
     for (const p of (Array.isArray(list) ? list : [])) {
-      const key = (p.title || '').toLowerCase();
+      const key = (p.title || '').trim().toLowerCase();
       if (!key || seen.has(key)) continue;
       seen.add(key); unique.push(p);
       if (unique.length >= MIN_ITEMS) break;
@@ -666,9 +665,14 @@ function initRecommendationsPage() {
   }
 
   async function getPopularShows() {
-    try { const xxi = await getXXIMovies(); if (xxi.length >= MIN_ITEMS) return xxi.slice(0, MIN_ITEMS); } catch (e) { console.warn('XXI gagal:', e.message); }
+    try {
+      const xxi = await getXXIMovies();
+      if (xxi.length > 0) return xxi;
+    } catch (e) { console.warn('XXI gagal:', e.message); }
+
     let items = [];
     try { items = await getWikiIndonesianFilms(); } catch (e) { console.warn('Wiki gagal:', e.message); }
+
     if (items.length < MIN_ITEMS) {
       try {
         const data = await getJson('https://api.tvmaze.com/shows?page=0', 6000);
@@ -682,6 +686,7 @@ function initRecommendationsPage() {
         items = items.concat(tv);
       } catch (e) { console.warn('TVMaze gagal:', e.message); }
     }
+
     if (!items.length) items = FALLBACK_FILMS.map(f => ({ ...f }));
     return items.slice(0, MIN_ITEMS);
   }
@@ -920,7 +925,7 @@ function initRecommendationsPage() {
       let items;
       try {
         const cache = JSON.parse(localStorage.getItem(key));
-        if (cache && Date.now() - cache.time < 86400000 && Array.isArray(cache.items) && cache.items.length >= MIN_ITEMS) {
+        if (cache && Date.now() - cache.time < 86400000 && Array.isArray(cache.items) && cache.items.length > 0) {
           items = cache.items;
         }
       } catch {}
