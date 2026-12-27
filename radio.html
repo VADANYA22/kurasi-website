@@ -151,4 +151,70 @@
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
           Kirim Laporan
-        </button
+        </button>
+        <div id="reportStatus" style="font-size:0.8rem; font-weight:700; margin-top:8px;"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Auth -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Masuk / Daftar</h2>
+        <button class="btn" id="closeAuthModalBtn">Tutup</button>
+      </div>
+      <div class="form-group">
+        <button class="btn btn-primary" id="googleLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Google</button>
+        <button class="btn btn-pink" id="facebookLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Facebook</button>
+        <button class="btn btn-yellow" id="discordLoginBtn" style="width:100%; justify-content:center; margin-bottom:8px;">Lanjut dengan Discord</button>
+        <div style="text-align:center; font-weight:700; margin: 8px 0;">— atau —</div>
+        <form id="emailAuthForm">
+          <div class="form-group">
+            <label for="authEmail">Email</label>
+            <input type="email" id="authEmail" required placeholder="email@contoh.com" />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 karakter" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Masuk / Daftar dengan Email</button>
+        </form>
+        <div id="authStatus" style="font-size:0.8rem; font-weight:700; margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Profil -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Profil Saya</h2>
+        <button class="btn" id="closeProfileModalBtn">Tutup</button>
+      </div>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="profileUsername">Username *</label>
+          <input type="text" id="profileUsername" required placeholder="username kamu" />
+        </div>
+        <div class="form-group">
+          <label for="profileBio">Bio</label>
+          <textarea id="profileBio" rows="2" placeholder="Cerita singkat tentang kamu..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="profileAvatar">URL Avatar (opsional)</label>
+          <input type="url" id="profileAvatar" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Simpan Profil</button>
+      </form>
+      <button class="btn btn-yellow" id="logoutBtn" style="width:100%; justify-content:center; margin-top:10px;">Keluar</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+  <script src="app.js"></script>
+  <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+  <script>sbBoW.draw("kurasiweb","QmVyaSBEdWt1bmdhbg","position-bottom-right","#76CC11","#FFFFFF")</script>
+</body>
+</html>
