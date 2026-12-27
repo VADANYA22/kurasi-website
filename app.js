@@ -48,6 +48,8 @@ const DEFAULT_STATIONS = [
     urls: ['https://stream.rcs.revma.com/h77wwp48kxcwv'] },
   { id: 'st-most', name: 'Most 105.8 FM Jakarta', freq: '105.8 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Most Radio Jakarta.', favorite: false,
     urls: ['https://wz.mari.co.id:1936/web_mostfm/mostfm/chunklist_w405836415.m3u8'] },
+  { id: 'st-kis', name: 'KIS 95.1 FM Jakarta', freq: '95.1 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio hits Jakarta.', favorite: false,
+    urls: ['https://wz.mari.co.id:1936/web_kisfm/kisfm/playlist.m3u8', 'https://wz.mari.co.id:1936/web_kisfm/kisfm/chunklist.m3u8' ] },
   { id: 'st-iradio-jkt', name: 'I-Radio Jakarta', freq: '101.4 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'I-Radio Jakarta.', favorite: false,
     urls: ['http://stream.radiojar.com/4ywdgup3bnzuv'] },
   { id: 'st-elshinta-jkt', name: 'Radio Elshinta Jakarta', freq: '90.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Elshinta Jakarta.', favorite: false,
