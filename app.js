@@ -25,8 +25,8 @@ const MOODS = ['Semua', 'Pop Hits', 'Adult Contemporary', 'Lainnya'];
 const REGIONS = ['Semua', 'JABODETABEK', 'JABAR', 'JATENG', 'JATIM', 'JOGJA', 'BALI', 'SUMATERA', 'KALIMANTAN', 'SULAWESI', 'Lainnya'];
 
 const DEFAULT_RECS = [
-  { id: 'rec-1', category: 'Film & Serial', title: 'Spirited Away', creator: 'Hayao Miyazaki', rating: 5, note: 'Visual penuh warna dan musik yang menenangkan dari awal sampai akhir.', cover: '', link: '', previewUrl: '', favorite: true, username: 'admin' },
-  { id: 'rec-2', category: 'Kuliner', title: 'Bakmi Ayam Kampung Favorit', creator: 'Sudut Kota', rating: 5, note: 'Mie kenyal, kuah kaldu gurih, dan pangsit goreng yang renyah.', cover: '', link: '', previewUrl: '', favorite: false, username: 'admin' }
+  { id: 'rec-1', category: 'Film & Serial', title: 'Spirited Away', creator: 'Hayao Miyazaki', rating: 5, note: 'Visual penuh warna dan musik yang menenangkan dari awal sampai akhir.', cover: '', link: '', previewUrl: '', favorite: true, promo: false, username: 'admin' },
+  { id: 'rec-2', category: 'Kuliner', title: 'Bakmi Ayam Kampung Favorit', creator: 'Sudut Kota', rating: 5, note: 'Mie kenyal, kuah kaldu gurih, dan pangsit goreng yang renyah.', cover: '', link: '', previewUrl: '', favorite: false, promo: true, username: 'admin' }
 ];
 
 const FALLBACK_FILMS = [
@@ -40,163 +40,163 @@ const FALLBACK_FILMS = [
 
 const DEFAULT_STATIONS = [
   // JABODETABEK
-  { id: 'st-jak', name: 'Jak FM', freq: '101.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Radio Jakarta, 101 FM.', favorite: false,
+  { id: 'st-jak', name: 'Jak FM', freq: '101.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Radio Jakarta, 101 FM.', favorite: false, promo: false,
     urls: ['https://wz.mari.co.id:1936/web_jakfm/jakfm/playlist.m3u8', 'https://ic2.mari.co.id:8443/jakfm'] },
-  { id: 'st-gen', name: 'Gen 98.7 FM Jakarta', freq: '98.7 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Lagu hits Indonesia dan barat.', favorite: false,
+  { id: 'st-gen', name: 'Gen 98.7 FM Jakarta', freq: '98.7 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Lagu hits Indonesia dan barat.', favorite: false, promo: false,
     urls: ['http://103.246.184.62:1935/noice_genfm/genfm/chunklist.m3u8'] },
-  { id: 'st-prambors', name: 'Prambors FM', freq: '102.2 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio anak muda Jakarta.', favorite: false,
+  { id: 'st-prambors', name: 'Prambors FM', freq: '102.2 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio anak muda Jakarta.', favorite: false, promo: false,
     urls: ['https://stream.rcs.revma.com/h77wwp48kxcwv'] },
-  { id: 'st-most', name: 'Most 105.8 FM Jakarta', freq: '105.8 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Most Radio Jakarta.', favorite: false,
+  { id: 'st-most', name: 'Most 105.8 FM Jakarta', freq: '105.8 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Most Radio Jakarta.', favorite: false, promo: false,
     urls: ['https://wz.mari.co.id:1936/web_mostfm/mostfm/chunklist_w405836415.m3u8'] },
-  { id: 'st-iradio-jkt', name: 'I-Radio Jakarta', freq: '101.4 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'I-Radio Jakarta.', favorite: false,
+  { id: 'st-iradio-jkt', name: 'I-Radio Jakarta', freq: '101.4 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'I-Radio Jakarta.', favorite: false, promo: false,
     urls: ['http://stream.radiojar.com/4ywdgup3bnzuv'] },
-  { id: 'st-elshinta-jkt', name: 'Radio Elshinta Jakarta', freq: '90.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Elshinta Jakarta.', favorite: false,
+  { id: 'st-elshinta-jkt', name: 'Radio Elshinta Jakarta', freq: '90.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Elshinta Jakarta.', favorite: false, promo: false,
     urls: ['https://stream-ssl.arenastreaming.com:8000/jakarta'] },
-  { id: 'st-pasfm', name: 'PAS FM Jakarta', freq: '106.0 FM', mood: 'Lainnya', region: 'JABODETABEK', desc: 'PAS FM Jakarta.', favorite: false,
+  { id: 'st-pasfm', name: 'PAS FM Jakarta', freq: '106.0 FM', mood: 'Lainnya', region: 'JABODETABEK', desc: 'PAS FM Jakarta.', favorite: false, promo: false,
     urls: ['http://i.klikhost.com:8266/stream/;', 'https://i.klikhost.com/8266/stream'] },
-  { id: 'st-alternatif', name: 'Radio Alternatif FM 98.1 Jakarta', freq: '98.1 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio Alternatif Jakarta.', favorite: false,
+  { id: 'st-alternatif', name: 'Radio Alternatif FM 98.1 Jakarta', freq: '98.1 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio Alternatif Jakarta.', favorite: false, promo: false,
     urls: ['https://void.idserverhost.com:8016/stream/1/'] },
-  { id: 'st-global', name: 'Global Radio Jakarta', freq: '89.3 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Global Radio Jakarta.', favorite: false,
+  { id: 'st-global', name: 'Global Radio Jakarta', freq: '89.3 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Global Radio Jakarta.', favorite: false, promo: false,
     urls: ['http://202.147.199.98/;?1737921496499'] },
-  { id: 'st-mustang', name: 'Mustang 88.0 FM', freq: '88.0 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Mustang FM Jakarta.', favorite: false,
+  { id: 'st-mustang', name: 'Mustang 88.0 FM', freq: '88.0 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Mustang FM Jakarta.', favorite: false, promo: false,
     urls: ['http://103.246.184.62:1935/noice_mustangfm/mustangfm/chunklist.m3u8'] },
-  { id: 'st-rdi', name: 'RDI 97.1 FM Jakarta', freq: '97.1 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Radio Dangdut Indonesia Jakarta.', favorite: false,
+  { id: 'st-rdi', name: 'RDI 97.1 FM Jakarta', freq: '97.1 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Radio Dangdut Indonesia Jakarta.', favorite: false, promo: false,
     urls: ['http://202.147.199.99:8000/stream'] },
-  { id: 'st-sonora', name: 'Sonora 92.0 FM Jakarta', freq: '92.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Sonora Jakarta.', favorite: false,
+  { id: 'st-sonora', name: 'Sonora 92.0 FM Jakarta', freq: '92.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Sonora Jakarta.', favorite: false, promo: false,
     urls: ['https://sonora-radio.arenastreaming.com/8130/stream'] },
-  { id: 'st-vradio', name: 'V Radio Jakarta', freq: '106.6 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'V Radio Jakarta.', favorite: false,
+  { id: 'st-vradio', name: 'V Radio Jakarta', freq: '106.6 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'V Radio Jakarta.', favorite: false, promo: false,
     urls: ['https://proxy.rctiplus.com/?name=http://8.215.206.157:8008/;'] },
-  { id: 'st-sindo', name: 'Sindo Trijaya 104.6 FM Jakarta', freq: '104.6 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Sindo Trijaya Jakarta.', favorite: false,
+  { id: 'st-sindo', name: 'Sindo Trijaya 104.6 FM Jakarta', freq: '104.6 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Sindo Trijaya Jakarta.', favorite: false, promo: false,
     urls: ['http://202.147.199.101:8000/;stream.nsv'] },
 
   // JABAR
-  { id: 'st-ardan', name: 'Ardan Radio Bandung', freq: '105.9 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'Radio hits Bandung.', favorite: false,
+  { id: 'st-ardan', name: 'Ardan Radio Bandung', freq: '105.9 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'Radio hits Bandung.', favorite: false, promo: false,
     urls: ['https://n15.rcs.revma.com/ugpyzu9n5k3vv'] },
-  { id: 'st-iradio-bdg', name: 'i-Radio Bandung', freq: '105.1 FM', mood: 'Adult Contemporary', region: 'JABAR', desc: 'i-Radio Bandung.', favorite: false,
+  { id: 'st-iradio-bdg', name: 'i-Radio Bandung', freq: '105.1 FM', mood: 'Adult Contemporary', region: 'JABAR', desc: 'i-Radio Bandung.', favorite: false, promo: false,
     urls: ['https://stream.radiojar.com/u6ppe6hswk8uv'] },
-  { id: 'st-hardrock-bdg', name: 'Hard Rock FM Bandung', freq: '87.7 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'Hard Rock FM Bandung.', favorite: false,
+  { id: 'st-hardrock-bdg', name: 'Hard Rock FM Bandung', freq: '87.7 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'Hard Rock FM Bandung.', favorite: false, promo: false,
     urls: ['http://stream.radiojar.com/fnex9bkswk8uv'] },
-  { id: 'st-kisi', name: 'KISI FM Bogor', freq: '93.4 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'KISI FM Bogor.', favorite: false,
+  { id: 'st-kisi', name: 'KISI FM Bogor', freq: '93.4 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'KISI FM Bogor.', favorite: false, promo: false,
     urls: ['http://live.serverstreaming.net:9340/kisifm'] },
-  { id: 'st-win-fm', name: 'WinFM Bogor', freq: '95.7 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'WinFM Bogor.', favorite: false,
+  { id: 'st-win-fm', name: 'WinFM Bogor', freq: '95.7 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'WinFM Bogor.', favorite: false, promo: false,
     urls: ['https://winfm.faunio.net/stream'] },
-  { id: 'st-elgangga', name: 'Elgangga FM Bekasi', freq: '100.3 FM', mood: 'Lainnya', region: 'JABAR', desc: 'Elgangga FM Bekasi.', favorite: false,
+  { id: 'st-elgangga', name: 'Elgangga FM Bekasi', freq: '100.3 FM', mood: 'Lainnya', region: 'JABAR', desc: 'Elgangga FM Bekasi.', favorite: false, promo: false,
     urls: ['https://b.alhastream.com:5140/radio'] },
-  { id: 'st-suara-salira', name: 'Suara Salira', freq: 'Online', mood: 'Lainnya', region: 'JABAR', desc: 'Radio online nostalgia Jawa Barat.', favorite: false,
+  { id: 'st-suara-salira', name: 'Suara Salira', freq: 'Online', mood: 'Lainnya', region: 'JABAR', desc: 'Radio online nostalgia Jawa Barat.', favorite: false, promo: false,
     urls: ['https://live.suarasalira.com/listen/suarasalira/stream'] },
-  { id: 'st-rri-bdg-pro2', name: 'RRI Pro2 Bandung', freq: 'Online', mood: 'Adult Contemporary', region: 'JABAR', desc: 'RRI Pro2 Bandung.', favorite: false,
+  { id: 'st-rri-bdg-pro2', name: 'RRI Pro2 Bandung', freq: 'Online', mood: 'Adult Contemporary', region: 'JABAR', desc: 'RRI Pro2 Bandung.', favorite: false, promo: false,
     urls: ['https://stream-node0.rri.co.id/streaming/15/9015/rribandungpro2.mp3'] },
-  { id: 'st-klite-bdg', name: 'K-Lite FM Bandung', freq: '107.1 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'K-Lite FM Bandung.', favorite: false,
+  { id: 'st-klite-bdg', name: 'K-Lite FM Bandung', freq: '107.1 FM', mood: 'Pop Hits', region: 'JABAR', desc: 'K-Lite FM Bandung.', favorite: false, promo: false,
     urls: ['https://svara-stream.radioddns.net/bandung_klitefm_acc'] },
-  { id: 'st-adzan-bdg', name: 'Radio Adzan FM Bandung', freq: 'Online', mood: 'Lainnya', region: 'JABAR', desc: 'Radio Adzan FM Bandung.', favorite: false,
+  { id: 'st-adzan-bdg', name: 'Radio Adzan FM Bandung', freq: 'Online', mood: 'Lainnya', region: 'JABAR', desc: 'Radio Adzan FM Bandung.', favorite: false, promo: false,
     urls: ['https://radioadzanfmbandung.com/streamer'] },
 
   // JATENG
-  { id: 'st-rasika', name: 'Rasika FM Semarang', freq: '95.1 FM', mood: 'Adult Contemporary', region: 'JATENG', desc: 'Rasika FM Semarang.', favorite: false,
+  { id: 'st-rasika', name: 'Rasika FM Semarang', freq: '95.1 FM', mood: 'Adult Contemporary', region: 'JATENG', desc: 'Rasika FM Semarang.', favorite: false, promo: false,
     urls: ['https://svara-stream.radioddns.net/rasikafm_stereo'] },
-  { id: 'st-imelda', name: 'Radio Imelda FM', freq: '104.6 FM', mood: 'Adult Contemporary', region: 'JATENG', desc: 'Radio Imelda FM.', favorite: false,
+  { id: 'st-imelda', name: 'Radio Imelda FM', freq: '104.6 FM', mood: 'Adult Contemporary', region: 'JATENG', desc: 'Radio Imelda FM.', favorite: false, promo: false,
     urls: ['https://server.radioimeldafm.co.id:8030/imeldafm'] },
-  { id: 'st-alfaruq', name: 'Al-Faruq Purwokerto', freq: '107.9 FM', mood: 'Lainnya', region: 'JATENG', desc: 'Radio Islam Purwokerto.', favorite: false,
+  { id: 'st-alfaruq', name: 'Al-Faruq Purwokerto', freq: '107.9 FM', mood: 'Lainnya', region: 'JATENG', desc: 'Radio Islam Purwokerto.', favorite: false, promo: false,
     urls: ['http://alfaruq.radioislam.my.id:12000/'] },
-  { id: 'st-sananta', name: 'Sananta FM Tegal', freq: '92.2 FM', mood: 'Pop Hits', region: 'JATENG', desc: 'Sananta FM Tegal.', favorite: false,
+  { id: 'st-sananta', name: 'Sananta FM Tegal', freq: '92.2 FM', mood: 'Pop Hits', region: 'JATENG', desc: 'Sananta FM Tegal.', favorite: false, promo: false,
     urls: ['http://i.klikhost.com:8500/;super.mp3'] },
-  { id: 'st-sebayu', name: 'Sebayu FM Tegal', freq: '107.9 FM', mood: 'Lainnya', region: 'JATENG', desc: 'Sebayu FM Tegal.', favorite: false,
+  { id: 'st-sebayu', name: 'Sebayu FM Tegal', freq: '107.9 FM', mood: 'Lainnya', region: 'JATENG', desc: 'Sebayu FM Tegal.', favorite: false, promo: false,
     urls: ['https://radio-streaming.tegalkota.go.id/stream.mp3'] },
-  { id: 'st-akurat', name: 'Akurat FM Solo', freq: '98.4 FM', mood: 'Pop Hits', region: 'JATENG', desc: 'Akurat FM Solo.', favorite: false,
+  { id: 'st-akurat', name: 'Akurat FM Solo', freq: '98.4 FM', mood: 'Pop Hits', region: 'JATENG', desc: 'Akurat FM Solo.', favorite: false, promo: false,
     urls: ['http://c1.siar.us:9350/stream'] },
-  { id: 'st-campursari', name: 'Campursari FM', freq: '89.2 FM', mood: 'Lainnya', region: 'JATENG', desc: 'Campursari FM.', favorite: false,
+  { id: 'st-campursari', name: 'Campursari FM', freq: '89.2 FM', mood: 'Lainnya', region: 'JATENG', desc: 'Campursari FM.', favorite: false, promo: false,
     urls: ['https://streaming.campursarifm.com/listen/campursari/campursari892'] },
-  { id: 'st-rasa-magetan', name: 'RASI 906 FM Magetan', freq: '90.6 FM', mood: 'Pop Hits', region: 'JATENG', desc: 'RASI FM Magetan.', favorite: false,
+  { id: 'st-rasa-magetan', name: 'RASI 906 FM Magetan', freq: '90.6 FM', mood: 'Pop Hits', region: 'JATENG', desc: 'RASI FM Magetan.', favorite: false, promo: false,
     urls: ['http://rasifm.onlivestreaming.net:9060/live'] },
 
   // JATIM
-  { id: 'st-gensby', name: 'Gen 103.1 FM Surabaya', freq: '103.1 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Gen FM Surabaya.', favorite: false,
+  { id: 'st-gensby', name: 'Gen 103.1 FM Surabaya', freq: '103.1 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Gen FM Surabaya.', favorite: false, promo: false,
     urls: ['http://103.246.184.62:1935/noice_genfmsby/gensbyic.stream/playlist.m3u8'] },
-  { id: 'st-hardrock-sby', name: 'Hard Rock FM Surabaya', freq: '89.3 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Hard Rock FM Surabaya.', favorite: false,
+  { id: 'st-hardrock-sby', name: 'Hard Rock FM Surabaya', freq: '89.3 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Hard Rock FM Surabaya.', favorite: false, promo: false,
     urls: ['https://n0c.radiojar.com/yg8ne2v80k8uv'] },
-  { id: 'st-elshinta-sby', name: 'Radio Elshinta Surabaya', freq: '90.1 FM', mood: 'Adult Contemporary', region: 'JATIM', desc: 'Elshinta Surabaya.', favorite: false,
+  { id: 'st-elshinta-sby', name: 'Radio Elshinta Surabaya', freq: '90.1 FM', mood: 'Adult Contemporary', region: 'JATIM', desc: 'Elshinta Surabaya.', favorite: false, promo: false,
     urls: ['https://stream-ssl.arenastreaming.com:8030/surabaya'] },
-  { id: 'st-suara-pasuruan', name: 'Suara Pasuruan', freq: '107.0 FM', mood: 'Lainnya', region: 'JATIM', desc: 'Radio Suara Pasuruan.', favorite: false,
+  { id: 'st-suara-pasuruan', name: 'Suara Pasuruan', freq: '107.0 FM', mood: 'Lainnya', region: 'JATIM', desc: 'Radio Suara Pasuruan.', favorite: false, promo: false,
     urls: ['https://radiostream.pasuruankab.go.id/?type=https'] },
-  { id: 'st-losta-blitar', name: 'Radio Losta FM Blitar', freq: '89.2 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Radio Losta FM Blitar.', favorite: false,
+  { id: 'st-losta-blitar', name: 'Radio Losta FM Blitar', freq: '89.2 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Radio Losta FM Blitar.', favorite: false, promo: false,
     urls: ['https://stream.zeno.fm/ar3nv92ahfhvv'] },
-  { id: 'st-harmoni-blitar', name: 'Harmoni FM Blitar', freq: '98.4 FM', mood: 'Lainnya', region: 'JATIM', desc: 'Harmoni FM Blitar.', favorite: false,
+  { id: 'st-harmoni-blitar', name: 'Harmoni FM Blitar', freq: '98.4 FM', mood: 'Lainnya', region: 'JATIM', desc: 'Harmoni FM Blitar.', favorite: false, promo: false,
     urls: ['http://cbnradio.streamguys1.com/praise-128K'] },
-  { id: 'st-suara-muslim-sby', name: 'Suara Muslim Surabaya', freq: '93.8 FM', mood: 'Lainnya', region: 'JATIM', desc: 'Suara Muslim Surabaya.', favorite: false,
+  { id: 'st-suara-muslim-sby', name: 'Suara Muslim Surabaya', freq: '93.8 FM', mood: 'Lainnya', region: 'JATIM', desc: 'Suara Muslim Surabaya.', favorite: false, promo: false,
     urls: ['http://pu.klikhost.com:8052/stream/1/'] },
-  { id: 'st-ronggohadi', name: 'Ronggohadi 97.8 FM Lamongan', freq: '97.8 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Ronggohadi FM Lamongan.', favorite: false,
+  { id: 'st-ronggohadi', name: 'Ronggohadi 97.8 FM Lamongan', freq: '97.8 FM', mood: 'Pop Hits', region: 'JATIM', desc: 'Ronggohadi FM Lamongan.', favorite: false, promo: false,
     urls: ['https://c3.siar.us/proxy/ronggohadifm/stream'] },
-  { id: 'st-bahana-ngawi', name: 'Bahana FM Ngawi', freq: 'Online', mood: 'Pop Hits', region: 'JATIM', desc: 'Bahana FM Ngawi.', favorite: false,
+  { id: 'st-bahana-ngawi', name: 'Bahana FM Ngawi', freq: 'Online', mood: 'Pop Hits', region: 'JATIM', desc: 'Bahana FM Ngawi.', favorite: false, promo: false,
     urls: ['http://bahanafm.onlivestreaming.net:10450/live'] },
 
   // JOGJA
-  { id: 'st-gcd', name: 'GCD Yogyakarta', freq: '98.6 FM', mood: 'Pop Hits', region: 'JOGJA', desc: 'GCD Yogyakarta.', favorite: false,
+  { id: 'st-gcd', name: 'GCD Yogyakarta', freq: '98.6 FM', mood: 'Pop Hits', region: 'JOGJA', desc: 'GCD Yogyakarta.', favorite: false, promo: false,
     urls: ['https://studio1.indostreamers.com:8014/stream/1/'] },
-  { id: 'st-jiz', name: 'Jiz 89.5 FM', freq: '89.5 FM', mood: 'Pop Hits', region: 'JOGJA', desc: 'Jiz FM Yogyakarta.', favorite: false,
+  { id: 'st-jiz', name: 'Jiz 89.5 FM', freq: '89.5 FM', mood: 'Pop Hits', region: 'JOGJA', desc: 'Jiz FM Yogyakarta.', favorite: false, promo: false,
     urls: ['https://pu.klikhost.com/proxy/jizfm/stream'] },
-  { id: 'st-iradio-jogja', name: 'i-Radio Jogja', freq: 'Online', mood: 'Adult Contemporary', region: 'JOGJA', desc: 'i-Radio Jogja.', favorite: false,
+  { id: 'st-iradio-jogja', name: 'i-Radio Jogja', freq: 'Online', mood: 'Adult Contemporary', region: 'JOGJA', desc: 'i-Radio Jogja.', favorite: false, promo: false,
     urls: ['https://stream.radiojar.com/hnf2cbv80k8uv'] },
-  { id: 'st-retjo-buntung', name: 'Retjo Buntung', freq: '99.4 FM', mood: 'Pop Hits', region: 'JOGJA', desc: 'Retjo Buntung Yogyakarta.', favorite: false,
+  { id: 'st-retjo-buntung', name: 'Retjo Buntung', freq: '99.4 FM', mood: 'Pop Hits', region: 'JOGJA', desc: 'Retjo Buntung Yogyakarta.', favorite: false, promo: false,
     urls: ['http://45.64.97.82:9940/stream'] },
 
   // BALI
-  { id: 'st-genta-bali', name: 'Genta FM Bali', freq: '96.1 FM', mood: 'Pop Hits', region: 'BALI', desc: 'Genta FM Bali.', favorite: false,
+  { id: 'st-genta-bali', name: 'Genta FM Bali', freq: '96.1 FM', mood: 'Pop Hits', region: 'BALI', desc: 'Genta FM Bali.', favorite: false, promo: false,
     urls: ['http://stream.werdimedia.com:8200/'] },
-  { id: 'st-sonora-bali', name: 'Radio Sonora Bali', freq: '98.9 FM', mood: 'Adult Contemporary', region: 'BALI', desc: 'Sonora FM Bali.', favorite: false,
+  { id: 'st-sonora-bali', name: 'Radio Sonora Bali', freq: '98.9 FM', mood: 'Adult Contemporary', region: 'BALI', desc: 'Sonora FM Bali.', favorite: false, promo: false,
     urls: ['https://sonora-radio.arenastreaming.com:8130/stream'] },
-  { id: 'st-rri-denpasar', name: 'RRI Denpasar', freq: 'Online', mood: 'Lainnya', region: 'BALI', desc: 'RRI Denpasar.', favorite: false,
+  { id: 'st-rri-denpasar', name: 'RRI Denpasar', freq: 'Online', mood: 'Lainnya', region: 'BALI', desc: 'RRI Denpasar.', favorite: false, promo: false,
     urls: ['https://stream-node0.rri.co.id/streaming/15/9015/rridenpasarpro2.mp3'] },
 
   // SUMATERA
-  { id: 'st-rri-palembang', name: 'RRI Pro 1 Palembang', freq: '92.4 FM', mood: 'Lainnya', region: 'SUMATERA', desc: 'RRI Palembang.', favorite: false,
+  { id: 'st-rri-palembang', name: 'RRI Pro 1 Palembang', freq: '92.4 FM', mood: 'Lainnya', region: 'SUMATERA', desc: 'RRI Palembang.', favorite: false, promo: false,
     urls: ['https://stream-node0.rri.co.id/streaming/13/9013/rripalembangpro1.mp3'] },
-  { id: 'st-warna-padang', name: 'Warna 91.6 FM Padang', freq: '91.6 FM', mood: 'Pop Hits', region: 'SUMATERA', desc: 'Warna FM Padang.', favorite: false,
+  { id: 'st-warna-padang', name: 'Warna 91.6 FM Padang', freq: '91.6 FM', mood: 'Pop Hits', region: 'SUMATERA', desc: 'Warna FM Padang.', favorite: false, promo: false,
     urls: ['https://a5.siar.us/listen/warna91.6fmpadang/stream'] },
-  { id: 'st-rri-tanjungpinang', name: 'RRI Pro 1 Tanjungpinang', freq: '98.3 FM', mood: 'Lainnya', region: 'SUMATERA', desc: 'RRI Tanjungpinang.', favorite: false,
+  { id: 'st-rri-tanjungpinang', name: 'RRI Pro 1 Tanjungpinang', freq: '98.3 FM', mood: 'Lainnya', region: 'SUMATERA', desc: 'RRI Tanjungpinang.', favorite: false, promo: false,
     urls: ['https://stream-node2.rri.co.id/streaming/21/9221/rritjpinangpro1.mp3'] },
-  { id: 'st-rri-sungailiat', name: 'RRI Pro 1 Sungailiat', freq: 'Online', mood: 'Lainnya', region: 'SUMATERA', desc: 'RRI Sungailiat.', favorite: false,
+  { id: 'st-rri-sungailiat', name: 'RRI Pro 1 Sungailiat', freq: 'Online', mood: 'Lainnya', region: 'SUMATERA', desc: 'RRI Sungailiat.', favorite: false, promo: false,
     urls: ['https://stream-node2.rri.co.id/streaming/14/9314/rrisngliatpro1.mp3'] },
-  { id: 'st-psb-radio', name: 'PSB Radio', freq: 'Online', mood: 'Lainnya', region: 'SUMATERA', desc: 'PSB Radio.', favorite: false,
+  { id: 'st-psb-radio', name: 'PSB Radio', freq: 'Online', mood: 'Lainnya', region: 'SUMATERA', desc: 'PSB Radio.', favorite: false, promo: false,
     urls: ['https://a4.siar.us/listen/psbradio/radio.mp3'] },
 
   // KALIMANTAN
-  { id: 'st-sun-banjarmasin', name: 'SUN FM 103.5 Banjarmasin', freq: '103.5 FM', mood: 'Pop Hits', region: 'KALIMANTAN', desc: 'SUN FM Banjarmasin.', favorite: false,
+  { id: 'st-sun-banjarmasin', name: 'SUN FM 103.5 Banjarmasin', freq: '103.5 FM', mood: 'Pop Hits', region: 'KALIMANTAN', desc: 'SUN FM Banjarmasin.', favorite: false, promo: false,
     urls: ['https://a1.siar.us/listen/sunfm/radio.mp3'] },
-  { id: 'st-aljihad-banjarmasin', name: 'Suara Al Jihad FM Banjarmasin', freq: 'Online', mood: 'Lainnya', region: 'KALIMANTAN', desc: 'Suara Al Jihad FM Banjarmasin.', favorite: false,
+  { id: 'st-aljihad-banjarmasin', name: 'Suara Al Jihad FM Banjarmasin', freq: 'Online', mood: 'Lainnya', region: 'KALIMANTAN', desc: 'Suara Al Jihad FM Banjarmasin.', favorite: false, promo: false,
     urls: ['http://i.klikhost.com:8044/;stream.mp3'] },
-  { id: 'st-rri-pontianak', name: 'RRI Pro 2 Pontianak', freq: 'Online', mood: 'Lainnya', region: 'KALIMANTAN', desc: 'RRI Pontianak.', favorite: false,
+  { id: 'st-rri-pontianak', name: 'RRI Pro 2 Pontianak', freq: 'Online', mood: 'Lainnya', region: 'KALIMANTAN', desc: 'RRI Pontianak.', favorite: false, promo: false,
     urls: ['http://pro2streaming.rritmb.com'] },
-  { id: 'st-rri-samarinda', name: 'RRI Pro 2 Samarinda', freq: 'Online', mood: 'Lainnya', region: 'KALIMANTAN', desc: 'RRI Samarinda.', favorite: false,
+  { id: 'st-rri-samarinda', name: 'RRI Pro 2 Samarinda', freq: 'Online', mood: 'Lainnya', region: 'KALIMANTAN', desc: 'RRI Samarinda.', favorite: false, promo: false,
     urls: ['http://pro2streaming.rritmb.com'] },
 
   // SULAWESI
-  { id: 'st-insania-makassar', name: 'Insania FM 100.8 Makassar', freq: '100.8 FM', mood: 'Pop Hits', region: 'SULAWESI', desc: 'Insania FM Makassar.', favorite: false,
+  { id: 'st-insania-makassar', name: 'Insania FM 100.8 Makassar', freq: '100.8 FM', mood: 'Pop Hits', region: 'SULAWESI', desc: 'Insania FM Makassar.', favorite: false, promo: false,
     urls: ['https://stream-sg1.galuhmedia.co.id/listen/insaniamakassar/1008makassar'] },
-  { id: 'st-rri-makassar', name: 'RRI Makassar', freq: '94.4 FM', mood: 'Lainnya', region: 'SULAWESI', desc: 'RRI Makassar.', favorite: false,
+  { id: 'st-rri-makassar', name: 'RRI Makassar', freq: '94.4 FM', mood: 'Lainnya', region: 'SULAWESI', desc: 'RRI Makassar.', favorite: false, promo: false,
     urls: ['https://stream-node0.rri.co.id/streaming/15/9015/rrimakassarpro2.mp3'] },
-  { id: 'st-rri-palu', name: 'RRI Palu', freq: 'Online', mood: 'Lainnya', region: 'SULAWESI', desc: 'RRI Palu.', favorite: false,
+  { id: 'st-rri-palu', name: 'RRI Palu', freq: 'Online', mood: 'Lainnya', region: 'SULAWESI', desc: 'RRI Palu.', favorite: false, promo: false,
     urls: ['https://stream-node0.rri.co.id/streaming/15/9015/rripalupro2.mp3'] },
-  { id: 'st-rri-ambon', name: 'RRI Pro 4 Ambon', freq: 'Online', mood: 'Lainnya', region: 'SULAWESI', desc: 'RRI Ambon.', favorite: false,
+  { id: 'st-rri-ambon', name: 'RRI Pro 4 Ambon', freq: 'Online', mood: 'Lainnya', region: 'SULAWESI', desc: 'RRI Ambon.', favorite: false, promo: false,
     urls: ['https://stream-node2.rri.co.id/streaming/15/9315/rriambonpro4.mp3'] },
 
   // LAINNYA
-  { id: 'st-rodja', name: 'Radio Rodja 756 AM', freq: '756 AM', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio Rodja.', favorite: false,
+  { id: 'st-rodja', name: 'Radio Rodja 756 AM', freq: '756 AM', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio Rodja.', favorite: false, promo: false,
     urls: ['http://live2.radiorodja.com:8000/;stream.mp3'] },
-  { id: 'st-sunda', name: 'Sunda Radio', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Sunda Radio.', favorite: false,
+  { id: 'st-sunda', name: 'Sunda Radio', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Sunda Radio.', favorite: false, promo: false,
     urls: ['https://sundaradio.com/live/sundaradio'] },
-  { id: 'st-seribatu', name: 'Radio Seribatu', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio Seribatu.', favorite: false,
+  { id: 'st-seribatu', name: 'Radio Seribatu', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio Seribatu.', favorite: false, promo: false,
     urls: ['http://radioseribatu.out.airtime.pro:8000/radioseribatu_a'] },
-  { id: 'st-hidayah', name: 'Radio Hidayah 103.4 FM', freq: '103.4 FM', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio Hidayah.', favorite: false,
+  { id: 'st-hidayah', name: 'Radio Hidayah 103.4 FM', freq: '103.4 FM', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio Hidayah.', favorite: false, promo: false,
     urls: ['https://radioislamindonesia.com/radiohidayah.mp3'] },
-  { id: 'st-andika', name: 'Radio ANDIKA', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio ANDIKA.', favorite: false,
+  { id: 'st-andika', name: 'Radio ANDIKA', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Radio ANDIKA.', favorite: false, promo: false,
     urls: ['https://r5.siar.us:1057/andikafm'] },
-  { id: 'st-pejuang-kopi', name: 'Pejuang Kopi', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Pejuang Kopi.', favorite: false,
+  { id: 'st-pejuang-kopi', name: 'Pejuang Kopi', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'Pejuang Kopi.', favorite: false, promo: false,
     urls: ['https://stream.zeno.fm/sthgzynfcd0uv'] },
-  { id: 'st-music-indonesia', name: 'Radio Music Indonesia', freq: 'Online', mood: 'Pop Hits', region: 'Lainnya', desc: 'Radio Music Indonesia.', favorite: false,
+  { id: 'st-music-indonesia', name: 'Radio Music Indonesia', freq: 'Online', mood: 'Pop Hits', region: 'Lainnya', desc: 'Radio Music Indonesia.', favorite: false, promo: false,
     urls: ['https://stream.zeno.fm/wvq442iwm6ztv'] },
-  { id: 'st-mandarin', name: 'Mandarin Station 98.3 FM', freq: '98.3 FM', mood: 'Pop Hits', region: 'Lainnya', desc: 'Mandarin Station.', favorite: false,
+  { id: 'st-mandarin', name: 'Mandarin Station 98.3 FM', freq: '98.3 FM', mood: 'Pop Hits', region: 'Lainnya', desc: 'Mandarin Station.', favorite: false, promo: false,
     urls: ['https://stream01-ssl.arenastreaming.com:8043/stream'] },
-  { id: 'st-mgtradio', name: 'MGTRADIO', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'MGTRADIO.', favorite: false,
+  { id: 'st-mgtradio', name: 'MGTRADIO', freq: 'Online', mood: 'Lainnya', region: 'Lainnya', desc: 'MGTRADIO.', favorite: false, promo: false,
     urls: ['http://s1.gntr.net/listen/mgtradio/mgtradio'] }
 ];
 
@@ -225,6 +225,10 @@ function getCategoryIcon(cat) {
         <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
       </svg>`;
   }
+}
+
+function promoBadgeHTML() {
+  return `<span class="badge badge-promo"><img src="promo.png" alt="Promo" class="promo-icon" onerror="this.style.display='none'" /> PROMO</span>`;
 }
 
 function escapeHTML(str = '') {
@@ -350,7 +354,8 @@ async function copyText(text) {
 
 function formatShareItem(item) {
   const by = item.username ? `👤 ${item.username}\n` : '';
-  return `📌 ${item.title}\n` + (item.creator ? `✍️ ${item.creator}\n` : '') + by + `📝 ${item.note}\n` + (safeUrl(item.link) ? `🔗 ${item.link}\n` : '');
+  const pr = item.promo ? `🏷️ Sedang Promo\n` : '';
+  return `📌 ${item.title}\n` + (item.creator ? `✍️ ${item.creator}\n` : '') + by + pr + `📝 ${item.note}\n` + (safeUrl(item.link) ? `🔗 ${item.link}\n` : '');
 }
 
 async function shareItem(item) {
@@ -369,6 +374,52 @@ async function shareAll(recs, onlyFav) {
   alert('Semua rekomendasi disalin ke clipboard!');
 }
 
+/* === KEJUTAN 2027 === */
+function initKejutan2027() {
+  const overlay = document.getElementById('ny2027Overlay');
+  if (!overlay) return;
+
+  const now = new Date();
+  const is2027 = now.getFullYear() >= 2027;
+  const alreadySeen = localStorage.getItem('kurasi_2027_seen') === '1';
+
+  if (!is2027 || alreadySeen) return;
+
+  overlay.classList.add('open');
+  spawnConfetti2027();
+
+  const closeBtn = document.getElementById('ny2027CloseBtn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('open');
+      localStorage.setItem('kurasi_2027_seen', '1');
+    });
+  }
+}
+
+function spawnConfetti2027() {
+  const container = document.createElement('div');
+  container.className = 'ny2027-confetti';
+  document.body.appendChild(container);
+
+  const colors = ['#FAD1DF', '#FCF297', '#6B050F', '#FFFFFF'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'ny2027-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    piece.style.animationDelay = (Math.random() * 1.5) + 's';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (10 + Math.random() * 10) + 'px';
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => {
+    container.remove();
+  }, 6000);
+}
+
 /* === REKOMENDASI === */
 function initRecommendationsPage() {
   try {
@@ -378,13 +429,14 @@ function initRecommendationsPage() {
   } catch {}
 
   let recs = loadList(REC_STORAGE_KEY, DEFAULT_RECS);
-  let activeCategory = 'Semua', onlyFav = false, searchQuery = '', selectedRating = 5;
+  let activeCategory = 'Semua', onlyFav = false, onlyPromo = false, searchQuery = '', selectedRating = 5;
   let currentAudio = null, playingUrl = '', searchId = 0, feed = [], feedRun = 0, myPosition = null;
 
   const grid = document.getElementById('recGrid');
   const chipsContainer = document.getElementById('categoryChips');
   const searchInput = document.getElementById('searchInput');
   const favFilterBtn = document.getElementById('favFilterBtn');
+  const promoFilterBtn = document.getElementById('promoFilterBtn');
   const modal = document.getElementById('recModal');
   const openModalBtn = document.getElementById('openModalBtn');
   const closeModalBtn = document.getElementById('closeModalBtn');
@@ -428,15 +480,16 @@ function initRecommendationsPage() {
     const filtered = all.filter(item => {
       const matchCat = activeCategory === 'Semua' || item.category === activeCategory;
       const matchFav = !onlyFav || item.favorite;
+      const matchPromo = !onlyPromo || item.promo;
       const matchText = !q ||
         item.title.toLowerCase().includes(q) ||
         item.note.toLowerCase().includes(q) ||
         (item.creator || '').toLowerCase().includes(q);
-      return matchCat && matchFav && matchText;
+      return matchCat && matchFav && matchPromo && matchText;
     });
 
     if (!filtered.length) {
-      grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Belum ada rekomendasi yang cocok. Klik <strong>+ Tambah</strong> untuk menambahkan!</div>`;
+      grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Belum ada rekomendasi yang cocok.</div>`;
       return;
     }
 
@@ -445,7 +498,10 @@ function initRecommendationsPage() {
         <div>
           <div class="card-top">
             <span class="badge">${getCategoryIcon(item.category)}${escapeHTML(item.category)}</span>
-            <span class="rating">${item.auto ? 'Otomatis' : '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating)}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${item.promo ? promoBadgeHTML() : ''}
+              <span class="rating">${item.auto ? 'Otomatis' : '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating)}</span>
+            </div>
           </div>
           ${item.cover ? `<div class="cover-wrap" style="margin-top:12px;"><img src="${escapeHTML(item.cover)}" alt="${escapeHTML(item.title)}" onerror="this.parentElement.style.display='none'" /></div>` : ''}
           <h3 class="card-title" style="margin-top:12px;">${escapeHTML(item.title)}</h3>
@@ -456,6 +512,10 @@ function initRecommendationsPage() {
         <div class="card-actions">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="icon-btn ${item.favorite ? 'fav-active' : ''}" data-fav="${item.id}">${item.favorite ? '♥ Favorit' : '♡ Favorit'}</button>
+            <button class="icon-btn ${item.promo ? 'promo-active' : ''}" data-promo="${item.id}">
+              <img src="promo.png" alt="" class="promo-icon" onerror="this.style.display='none'" />
+              ${item.promo ? 'Promo ✓' : 'Promo'}
+            </button>
             <button class="icon-btn" data-share="${item.id}">↗ Bagikan</button>
             ${item.previewUrl ? `<button class="icon-btn" data-preview="${escapeHTML(item.previewUrl)}">${playingUrl === item.previewUrl ? '❚❚ Jeda' : '▶ Preview'}</button>` : ''}
             ${safeUrl(item.link) ? `<a class="icon-btn" href="${escapeHTML(item.link)}" target="_blank" rel="noopener">Buka ↗</a>` : ''}
@@ -465,21 +525,29 @@ function initRecommendationsPage() {
       </article>
     `).join('');
 
-    function keep(id, favorite) {
+    function keep(id, favorite, promo = false) {
       const item = feed.find(x => x.id === id);
       if (!item) return;
       const { auto, ...data } = item;
-      recs.unshift({ ...data, rating: 5, favorite });
+      recs.unshift({ ...data, rating: 5, favorite, promo });
       saveRecs();
       renderGrid();
     }
 
-    grid.querySelectorAll('[data-save]').forEach(btn => btn.addEventListener('click', () => keep(btn.dataset.save, false)));
+    grid.querySelectorAll('[data-save]').forEach(btn => btn.addEventListener('click', () => keep(btn.dataset.save, false, false)));
     grid.querySelectorAll('[data-fav]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!recs.some(r => r.id === btn.dataset.fav)) return keep(btn.dataset.fav, true);
         const target = recs.find(r => r.id === btn.dataset.fav);
         if (target) { target.favorite = !target.favorite; saveRecs(); renderGrid(); }
+      });
+    });
+    grid.querySelectorAll('[data-promo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.promo;
+        if (!recs.some(r => r.id === id)) return keep(id, false, true);
+        const target = recs.find(r => r.id === id);
+        if (target) { target.promo = !target.promo; saveRecs(); renderGrid(); }
       });
     });
     grid.querySelectorAll('[data-del]').forEach(btn => {
@@ -819,6 +887,11 @@ function initRecommendationsPage() {
     favFilterBtn.classList.toggle('active', onlyFav);
     renderGrid();
   });
+  promoFilterBtn?.addEventListener('click', () => {
+    onlyPromo = !onlyPromo;
+    promoFilterBtn.classList.toggle('active', onlyPromo);
+    renderGrid();
+  });
 
   openModalBtn.addEventListener('click', () => {
     if (!currentUser) { openAuthModal(); return; }
@@ -858,6 +931,7 @@ function initRecommendationsPage() {
       link: document.getElementById('recLink').value.trim(),
       previewUrl: document.getElementById('recPreviewUrl').value.trim(),
       favorite: false,
+      promo: false,
       username: currentProfile?.username || currentUser.email || 'user'
     });
     saveRecs();
@@ -935,7 +1009,7 @@ function initRecommendationsPage() {
       }
       if (run !== feedRun) return;
       feed = feed.concat(items.map((item, i) => ({
-        ...item, id: `auto-${c}-${i}`, category, auto: true, favorite: false
+        ...item, id: `auto-${c}-${i}`, category, auto: true, favorite: false, promo: false
       })));
       renderGrid();
     });
@@ -975,15 +1049,17 @@ function initRadioPage() {
     const preset = DEFAULT_STATIONS.find(d => d.id === st.id);
     if (preset) { st.urls = preset.urls; st.region = preset.region; }
     if (!st.region) st.region = 'Lainnya';
+    if (typeof st.promo !== 'boolean') st.promo = false;
   });
 
-  let currentIndex = 0, activeMood = 'Semua', activeRegion = 'Semua', isPlaying = false;
+  let currentIndex = 0, activeMood = 'Semua', activeRegion = 'Semua', onlyPromo = false, isPlaying = false;
   const audio = new Audio();
   let hls = null, session = 0, status = 'idle';
 
   const moodChips = document.getElementById('moodChips');
   const regionChips = document.getElementById('regionChips');
   const stationGrid = document.getElementById('stationGrid');
+  const promoFilterBtn = document.getElementById('promoFilterBtn');
   const playBtn = document.getElementById('playToggleBtn');
   const prevBtn = document.getElementById('prevStationBtn');
   const nextBtn = document.getElementById('nextStationBtn');
@@ -1067,7 +1143,8 @@ function initRadioPage() {
     const list = stations.filter(s => {
       const matchMood = activeMood === 'Semua' || s.mood === activeMood;
       const matchRegion = activeRegion === 'Semua' || s.region === activeRegion;
-      return matchMood && matchRegion;
+      const matchPromo = !onlyPromo || s.promo;
+      return matchMood && matchRegion && matchPromo;
     });
     if (!list.length) {
       stationGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Tidak ada stasiun untuk filter ini.</div>`;
@@ -1085,6 +1162,7 @@ function initRadioPage() {
             </div>
             <div class="card-top" style="margin-top: 6px;">
               <span class="badge">${escapeHTML(st.mood)}</span>
+              ${st.promo ? promoBadgeHTML() : ''}
             </div>
             <h3 class="card-title" style="margin-top: 12px;">${escapeHTML(st.name)}</h3>
             <p class="card-note" style="margin-top: 10px;">${escapeHTML(st.desc)}</p>
@@ -1095,6 +1173,10 @@ function initRadioPage() {
             </button>
             <button class="icon-btn ${st.favorite ? 'fav-active' : ''}" data-stfav="${st.id}">
               ${st.favorite ? '♥' : '♡'}
+            </button>
+            <button class="icon-btn ${st.promo ? 'promo-active' : ''}" data-stpromo="${st.id}">
+              <img src="promo.png" alt="" class="promo-icon" onerror="this.style.display='none'" />
+              ${st.promo ? 'Promo ✓' : 'Promo'}
             </button>
           </div>
         </article>
@@ -1108,6 +1190,12 @@ function initRadioPage() {
       btn.addEventListener('click', () => {
         const target = stations.find(s => s.id === btn.dataset.stfav);
         if (target) { target.favorite = !target.favorite; saveStations(); renderStations(); }
+      });
+    });
+    stationGrid.querySelectorAll('[data-stpromo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = stations.find(s => s.id === btn.dataset.stpromo);
+        if (target) { target.promo = !target.promo; saveStations(); renderStations(); }
       });
     });
   }
@@ -1125,6 +1213,12 @@ function initRadioPage() {
     if (isPlaying) startStream(); else { status = 'idle'; refresh(); }
   });
   volumeSlider.addEventListener('input', () => { audio.volume = Number(volumeSlider.value); });
+
+  promoFilterBtn?.addEventListener('click', () => {
+    onlyPromo = !onlyPromo;
+    promoFilterBtn.classList.toggle('active', onlyPromo);
+    renderStations();
+  });
 
   openStModalBtn.addEventListener('click', () => {
     if (!currentUser) { openAuthModal(); return; }
@@ -1146,6 +1240,7 @@ function initRadioPage() {
       mood, region,
       desc: document.getElementById('stDesc').value.trim(),
       favorite: false,
+      promo: false,
       urls: [document.getElementById('stUrl').value.trim()],
       username: currentProfile?.username || currentUser.email || 'user'
     });
@@ -1162,6 +1257,8 @@ function initRadioPage() {
 /* === EVENT GLOBAL === */
 document.addEventListener('DOMContentLoaded', () => {
   initAuth();
+  initKejutan2027();
+
   const authModal = document.getElementById('authModal');
   const profileModal = document.getElementById('profileModal');
 

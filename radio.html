@@ -60,7 +60,11 @@
       </div>
     </section>
 
-    <section class="filter-row" style="margin-bottom: 12px;">
+    <section class="filter-row" style="margin-bottom: 12px; align-items: center;">
+      <button id="promoFilterBtn" class="chip">
+        <img src="promo.png" alt="" class="promo-icon" onerror="this.style.display='none'" />
+        Sedang Promo
+      </button>
       <button id="reportBugBtn" class="chip">Laporkan Masalah</button>
     </section>
 
@@ -211,10 +215,25 @@
     </div>
   </div>
 
+  <!-- Kejutan Tahun 2027 -->
+  <div class="ny2027-overlay" id="ny2027Overlay">
+    <div class="ny2027-card">
+      <div class="ny2027-badge">✨ SPESIAL 2027 ✨</div>
+      <div class="ny2027-title">Selamat Tahun Baru 2027! 🎉</div>
+      <p class="ny2027-sub">
+        Terima kasih sudah menemani <strong>Kurasi Web</strong>.
+        Semoga tahun 2027 penuh rekomendasi film, musik, novel, dan radio seru yang menemani harimu!
+      </p>
+      <button class="btn btn-primary" id="ny2027CloseBtn" style="width:100%; justify-content:center;">
+        Masuk &amp; Jelajahi 🚀
+      </button>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
   <script src="app.js"></script>
- <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
- <script>sbBoW.draw("kurasiweb","QmVyaSBEdWt1bmdhbg","position-bottom-right","#e740a9","#FFFFFF")</script>
+  <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+  <script>sbBoW.draw("kurasiweb","QmVyaSBEdWt1bmdhbg","position-bottom-right","#76CC11","#FFFFFF")</script>
 </body>
 </html>
