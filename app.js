@@ -1,12 +1,23 @@
 const REC_STORAGE_KEY = 'kurasi_recommendations_v1';
 const ST_STORAGE_KEY = 'kurasi_radio_stations_v2';
 
+// === KONFIGURASI ===
 const SUPABASE_URL = 'https://jlfdfieedcmopyqyitqz.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsZmRmaWVlZGNtb3B5cXlpdHF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODM5MDEsImV4cCI6MjExMzg1OTkwMX0.ajbJ4f3SZzJbgv1G3zh2sF_0Fd2HOHMRhRxpsN5eSfQ';
+const SUPABASE_ANON_KEY = 'ISI_DENGAN_ANON_KEY_SUPABASE_ANDA';
+const DISCORD_WEBHOOK_URL = 'ISI_DENGAN_DISCORD_WEBHOOK_URL';
 
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
+    storage: window.localStorage
+  }
+});
+
 let currentUser = null;
 let currentProfile = null;
+let authInitialized = false;
 
 const CATEGORIES = ['Semua', 'Film & Serial', 'Musik', 'Kuliner', 'Buku & Komik', 'Lainnya'];
 const MOODS = ['Semua', 'Pop Hits', 'Adult Contemporary', 'Lainnya'];
@@ -252,25 +263,50 @@ function bindModalEscape(modal) {
 
 /* === AUTH === */
 async function initAuth() {
+  if (authInitialized) return;
+  authInitialized = true;
+
   const { data: { session } } = await supabaseClient.auth.getSession();
   currentUser = session?.user || null;
+
   supabaseClient.auth.onAuthStateChange(async (_event, session) => {
     currentUser = session?.user || null;
-    if (currentUser) await loadProfile();
+    if (currentUser) {
+      await loadProfile();
+    } else {
+      currentProfile = null;
+    }
     updateAuthUI();
   });
+
   if (currentUser) await loadProfile();
   updateAuthUI();
 }
 
 async function loadProfile() {
   if (!currentUser) return;
-  const { data } = await supabaseClient.from('profiles').select('*').eq('id', currentUser.id).single();
-  if (data) currentProfile = data;
-  else {
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('*')
+    .eq('id', currentUser.id)
+    .maybeSingle();
+
+  if (data) {
+    currentProfile = data;
+  } else {
     const defaultUsername = currentUser.email?.split('@')[0] || 'user' + Date.now();
-    const { data: created } = await supabaseClient.from('profiles').insert({ id: currentUser.id, username: defaultUsername }).select().single();
-    currentProfile = created;
+    const { data: created, error: insErr } = await supabaseClient
+      .from('profiles')
+      .insert({ id: currentUser.id, username: defaultUsername })
+      .select()
+      .maybeSingle();
+
+    if (insErr) {
+      console.warn('Gagal buat profil default:', insErr.message);
+      currentProfile = { username: defaultUsername, bio: '', avatar_url: '' };
+    } else {
+      currentProfile = created;
+    }
   }
 }
 
@@ -758,7 +794,6 @@ function initRecommendationsPage() {
   }
 
   searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderGrid(); });
-
   favFilterBtn.addEventListener('click', () => {
     onlyFav = !onlyFav;
     favFilterBtn.classList.toggle('active', onlyFav);
@@ -1148,6 +1183,67 @@ document.addEventListener('DOMContentLoaded', () => {
     currentUser = null; currentProfile = null;
     updateAuthUI();
     profileModal.classList.remove('open');
+  });
+
+  // === LAPORAN ===
+  const reportModal = document.getElementById('reportModal');
+  const openReportBtn = document.getElementById('reportBugBtn');
+
+  if (openReportBtn) {
+    openReportBtn.addEventListener('click', () => {
+      reportModal?.classList.add('open');
+      const st = document.getElementById('reportStatus');
+      if (st) st.textContent = '';
+    });
+  }
+  document.getElementById('closeReportModalBtn')?.addEventListener('click', () => reportModal?.classList.remove('open'));
+  reportModal?.addEventListener('click', e => { if (e.target === reportModal) reportModal.classList.remove('open'); });
+
+  const reportForm = document.getElementById('reportForm');
+  if (reportForm) reportForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const type = document.getElementById('reportType').value;
+    const message = document.getElementById('reportMessage').value.trim();
+    const statusEl = document.getElementById('reportStatus');
+    if (!message) return;
+
+    statusEl.textContent = 'Mengirim laporan...';
+    const username = currentProfile?.username || currentUser?.email || 'Tamu';
+    const page = document.body.dataset.page || 'unknown';
+    const time = new Date().toLocaleString('id-ID');
+
+    const payload = {
+      username: 'Kurasi Report',
+      embeds: [{
+        title: `Laporan: ${type}`,
+        color: 0x6B050F,
+        fields: [
+          { name: 'Pelapor', value: username, inline: true },
+          { name: 'Halaman', value: page, inline: true },
+          { name: 'Waktu', value: time, inline: false },
+          { name: 'Pesan', value: message.slice(0, 1000), inline: false }
+        ],
+        footer: { text: 'Kurasi Web V 1.4.2' }
+      }]
+    };
+
+    try {
+      if (DISCORD_WEBHOOK_URL.includes('ISI_DENGAN')) {
+        throw new Error('Webhook belum diisi');
+      }
+      const res = await fetch(DISCORD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      statusEl.textContent = 'Laporan berhasil dikirim! Terima kasih.';
+      document.getElementById('reportMessage').value = '';
+      setTimeout(() => reportModal?.classList.remove('open'), 1200);
+    } catch (err) {
+      console.warn('Gagal kirim laporan:', err);
+      statusEl.textContent = 'Gagal mengirim laporan. Coba lagi nanti.';
+    }
   });
 
   try {

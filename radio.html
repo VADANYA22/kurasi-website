@@ -13,7 +13,7 @@
 <body data-page="radio">
   <div class="container">
     <header>
-      <a href="index.html" class="logo" style="background: var(--burgundy); border-radius: 12px; padding: 8px 14px; display: flex; align-items: center;">
+      <a href="radio.html" class="logo" title="Radio Kurasi" style="display: flex; align-items: center;">
         <img src="logo-radio.png" alt="Radio Kurasi" style="height: 72px; max-width: 100%; object-fit: contain; display: block;" />
       </a>
 
@@ -66,10 +66,13 @@
   </div>
 
   <footer style="text-align:center; margin: 40px auto 20px; font-size:0.8rem; opacity:0.8;">
-    Suka aplikasi ini?
-    <a href="https://sociabuzz.com/kurasiweb" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">
-      Sociabuzz
-    </a>
+    <div>
+      Suka aplikasi ini?
+      <a href="https://sociabuzz.com/kurasiweb" target="_blank" rel="noopener" style="font-weight:700; text-decoration:underline;">
+        Dukung di Sociabuzz ☕
+      </a>
+    </div>
+    <div style="margin-top:4px; font-weight:700;">Kurasi Web · V 1.4.2</div>
   </footer>
 
   <!-- Modal Tambah Stasiun -->
@@ -122,6 +125,36 @@
         <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
           Simpan Stasiun
         </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Laporan -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Laporkan Masalah</h2>
+        <button class="btn" id="closeReportModalBtn">Tutup</button>
+      </div>
+      <form id="reportForm">
+        <div class="form-group">
+          <label for="reportType">Jenis Laporan</label>
+          <select id="reportType">
+            <option value="Bug / Error">Bug / Error</option>
+            <option value="Radio Tidak Jalan">Radio Tidak Jalan</option>
+            <option value="Data Film/Novel Salah">Data Film/Novel Salah</option>
+            <option value="Saran Fitur">Saran Fitur</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reportMessage">Pesan Laporan *</label>
+          <textarea id="reportMessage" rows="4" required placeholder="Jelaskan masalahnya..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+          Kirim Laporan
+        </button>
+        <div id="reportStatus" style="font-size:0.8rem; font-weight:700; margin-top:8px;"></div>
       </form>
     </div>
   </div>
