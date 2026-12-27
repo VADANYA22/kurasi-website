@@ -2,8 +2,47 @@ const REC_STORAGE_KEY = 'kurasi_recommendations_v1';
 const ST_STORAGE_KEY = 'kurasi_radio_stations_v2';
 
 const SUPABASE_URL = 'https://jlfdfieedcmopyqyitqz.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsZmRmaWVlZGNtb3B5cXlpdHF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODM5MDEsImV4cCI6MjExMzg1OTkwMX0.ajbJ4f3SZzJbgv1G3zh2sF_0Fd2HOHMRhRxpsN5eSfQ';
-const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1586663262366343188/Jt8IVoyDA_S0d1HrS4IARFAflXAkjFu8AVuwFU6A1ypJ9vx7PVYxLq4bfJrlvHYTovsx';
+const SUPABASE_ANON_KEY = 'ISI_DENGAN_ANON_KEY_SUPABASE_ANDA';
+const DISCORD_WEBHOOK_URL = 'ISI_DENGAN_DISCORD_WEBHOOK_URL';
+
+// === VERSI & CHANGELOG ===
+// Ubah APP_VERSION setiap kali menambah fitur baru, lalu tambahkan entri di CHANGELOG
+const APP_VERSION = '1.4.2';
+
+const CHANGELOG = [
+  {
+    version: '1.4.2',
+    date: '2026-12-28',
+    items: [
+      'Menambahkan fitur "Sedang Promo" dengan ikon label diskon.',
+      'Menambahkan kategori "Tempat Liburan" dari Traveloka via Supabase.',
+      'Film & Serial diprioritaskan dari data XXI (Supabase) sebelum fallback Wikipedia.',
+      'Menambahkan kejutan Tahun Baru 2027 (overlay + confetti).',
+      'Minimal 20 item untuk Film, Novel, Musik, dan Tempat Liburan.',
+      'Fitur laporan masalah ke Discord Webhook.',
+      'Halaman radio tanpa fitur promo, ditambah KIS 95.1 FM dan perbaikan stream Gen FM.'
+    ]
+  },
+  {
+    version: '1.4.1',
+    date: '2026-12-26',
+    items: [
+      'Menambahkan login Google, Facebook, Discord, dan Email/Password via Supabase.',
+      'Profil pengguna (username, bio, avatar) dan tombol keluar.',
+      'Fitur bagikan rekomendasi (1 kartu & semua) menyertakan username.',
+      'Halaman Radio dengan filter wilayah dan mood.'
+    ]
+  },
+  {
+    version: '1.4.0',
+    date: '2026-12-25',
+    items: [
+      'Rilis awal Kurasi Web.',
+      'Daftar rekomendasi film, musik, kuliner, buku/novel.',
+      'Pemutar radio streaming dengan HLS.js.'
+    ]
+  }
+];
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
@@ -43,13 +82,19 @@ const DEFAULT_STATIONS = [
   { id: 'st-jak', name: 'Jak FM', freq: '101.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Radio Jakarta, 101 FM.', favorite: false,
     urls: ['https://wz.mari.co.id:1936/web_jakfm/jakfm/playlist.m3u8', 'https://ic2.mari.co.id:8443/jakfm'] },
   { id: 'st-gen', name: 'Gen 98.7 FM Jakarta', freq: '98.7 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Lagu hits Indonesia dan barat.', favorite: false,
-    urls: ['http://103.246.184.62:1935/noice_genfm/genfm/chunklist.m3u8'] },
+    urls: [
+      'http://103.246.184.62:1935/noice_genfm/genfm/chunklist.m3u8',
+      'http://103.246.184.62:1935/noice_genfm/genfm/playlist.m3u8'
+    ] },
+  { id: 'st-kis', name: 'KIS 95.1 FM Jakarta', freq: '95.1 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio hits Jakarta.', favorite: false,
+    urls: [
+      'https://wz.mari.co.id:1936/web_kisfm/kisfm/playlist.m3u8',
+      'https://wz.mari.co.id:1936/web_kisfm/kisfm/chunklist.m3u8'
+    ] },
   { id: 'st-prambors', name: 'Prambors FM', freq: '102.2 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio anak muda Jakarta.', favorite: false,
     urls: ['https://stream.rcs.revma.com/h77wwp48kxcwv'] },
   { id: 'st-most', name: 'Most 105.8 FM Jakarta', freq: '105.8 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Most Radio Jakarta.', favorite: false,
     urls: ['https://wz.mari.co.id:1936/web_mostfm/mostfm/chunklist_w405836415.m3u8'] },
-  { id: 'st-kis', name: 'KIS 95.1 FM Jakarta', freq: '95.1 FM', mood: 'Pop Hits', region: 'JABODETABEK', desc: 'Radio hits Jakarta.', favorite: false,
-    urls: ['https://wz.mari.co.id:1936/web_kisfm/kisfm/playlist.m3u8', 'https://wz.mari.co.id:1936/web_kisfm/kisfm/chunklist.m3u8' ] },
   { id: 'st-iradio-jkt', name: 'I-Radio Jakarta', freq: '101.4 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'I-Radio Jakarta.', favorite: false,
     urls: ['http://stream.radiojar.com/4ywdgup3bnzuv'] },
   { id: 'st-elshinta-jkt', name: 'Radio Elshinta Jakarta', freq: '90.0 FM', mood: 'Adult Contemporary', region: 'JABODETABEK', desc: 'Elshinta Jakarta.', favorite: false,
@@ -346,6 +391,29 @@ function openProfileModal() {
   document.getElementById('profileBio').value = currentProfile?.bio || '';
   document.getElementById('profileAvatar').value = currentProfile?.avatar_url || '';
   document.getElementById('profileModal')?.classList.add('open');
+}
+
+function openChangelogModal() {
+  const modal = document.getElementById('changelogModal');
+  const content = document.getElementById('changelogContent');
+  if (!modal || !content) return;
+
+  content.innerHTML = `
+    <ul class="changelog-list">
+      ${CHANGELOG.map(entry => `
+        <li>
+          <div style="margin-bottom:4px;">
+            <span class="changelog-tag">v${entry.version}</span>
+            <strong>${entry.date}</strong>
+          </div>
+          <ul style="list-style:disc; padding-left:18px; display:flex; flex-direction:column; gap:4px;">
+            ${entry.items.map(i => `<li style="border:none; background:transparent; padding:0; font-size:0.86rem;">${escapeHTML(i)}</li>`).join('')}
+          </ul>
+        </li>
+      `).join('')}
+    </ul>
+  `;
+  modal.classList.add('open');
 }
 
 /* === BERBAGI === */
@@ -1357,6 +1425,19 @@ document.addEventListener('DOMContentLoaded', () => {
     profileModal.classList.remove('open');
   });
 
+  // === VERSI & CHANGELOG ===
+  const versionBadge = document.getElementById('versionBadge');
+  if (versionBadge) {
+    versionBadge.textContent = 'v' + APP_VERSION;
+    versionBadge.addEventListener('click', openChangelogModal);
+  }
+  const footerVersion = document.getElementById('footerVersion');
+  if (footerVersion) footerVersion.textContent = 'V ' + APP_VERSION;
+
+  const changelogModal = document.getElementById('changelogModal');
+  document.getElementById('closeChangelogModalBtn')?.addEventListener('click', () => changelogModal?.classList.remove('open'));
+  changelogModal?.addEventListener('click', e => { if (e.target === changelogModal) changelogModal.classList.remove('open'); });
+
   // === LAPORAN ===
   const reportModal = document.getElementById('reportModal');
   const openReportBtn = document.getElementById('reportBugBtn');
@@ -1395,7 +1476,7 @@ document.addEventListener('DOMContentLoaded', () => {
           { name: 'Waktu', value: time, inline: false },
           { name: 'Pesan', value: message.slice(0, 1000), inline: false }
         ],
-        footer: { text: 'Kurasi Web V 1.4.2' }
+        footer: { text: `Kurasi Web V ${APP_VERSION}` }
       }]
     };
 

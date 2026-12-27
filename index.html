@@ -39,6 +39,7 @@
         <div id="authArea" style="display:flex; gap:8px; align-items:center;">
           <button id="loginBtn" class="btn btn-pink">Masuk</button>
         </div>
+        <span id="versionBadge" class="version-badge" title="Lihat apa yang baru">v1.4.2</span>
       </nav>
     </header>
 
@@ -68,7 +69,7 @@
   </div>
 
   <footer style="text-align:center; margin: 40px auto 20px; font-size:0.8rem; opacity:0.8;">
-    <div style="font-weight:700;">Kurasi Web · V 1.4.2</div>
+    <div style="font-weight:700;">Kurasi Web · <span id="footerVersion">V 1.4.2</span></div>
   </footer>
 
   <!-- Modal Tambah Rekomendasi -->
@@ -233,6 +234,17 @@
       <button class="btn btn-primary" id="ny2027CloseBtn" style="width:100%; justify-content:center;">
         Masuk &amp; Jelajahi 🚀
       </button>
+    </div>
+  </div>
+
+  <!-- Modal Apa yang Baru -->
+  <div class="modal-backdrop" id="changelogModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="font-display">Apa yang Baru?</h2>
+        <button class="btn" id="closeChangelogModalBtn">Tutup</button>
+      </div>
+      <div id="changelogContent"></div>
     </div>
   </div>
 

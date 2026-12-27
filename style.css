@@ -449,3 +449,46 @@ nav.nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; 
   0% { transform: translateY(-20px) rotate(0deg); }
   100% { transform: translateY(105vh) rotate(720deg); }
 }
+
+/* === CHANGELOG / APA YANG BARU === */
+.version-badge {
+  cursor: pointer;
+  background: var(--white);
+  border: 2px solid var(--burgundy);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: var(--burgundy);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.changelog-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.changelog-list li {
+  background: var(--white);
+  border: 2px solid var(--burgundy);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.changelog-list strong { font-weight: 800; }
+.changelog-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--yellow);
+  margin-right: 6px;
+}
