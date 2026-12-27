@@ -18,6 +18,8 @@ let currentUser = null;
 let currentProfile = null;
 let authInitialized = false;
 
+const MIN_ITEMS = 20;
+
 const CATEGORIES = ['Semua', 'Film & Serial', 'Musik', 'Kuliner', 'Buku & Komik', 'Lainnya'];
 const MOODS = ['Semua', 'Pop Hits', 'Adult Contemporary', 'Lainnya'];
 const REGIONS = ['Semua', 'JABODETABEK', 'JABAR', 'JATENG', 'JATIM', 'JOGJA', 'BALI', 'SUMATERA', 'KALIMANTAN', 'SULAWESI', 'Lainnya'];
@@ -545,7 +547,7 @@ function initRecommendationsPage() {
   }
 
   async function getXXIMovies() {
-    const url = `${SUPABASE_URL}/rest/v1/xxi_movies?select=*&order=id.asc&limit=100`;
+    const url = `${SUPABASE_URL}/rest/v1/xxi_movies?select=*&order=id.asc&limit=200`;
     const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
     if (!res.ok) throw new Error('Supabase HTTP ' + res.status);
     const list = await res.json();
@@ -554,7 +556,7 @@ function initRecommendationsPage() {
       const key = (m.title || '').toLowerCase();
       if (!key || seen.has(key)) continue;
       seen.add(key); unique.push(m);
-      if (unique.length >= 6) break;
+      if (unique.length >= MIN_ITEMS) break;
     }
     return unique.map(m => ({
       title: m.title || 'Film XXI',
@@ -567,7 +569,7 @@ function initRecommendationsPage() {
 
   async function searchXXI(query) {
     const q = query.trim(); if (!q) return [];
-    const url = `${SUPABASE_URL}/rest/v1/xxi_movies?select=*&title=ilike.%25${encodeURIComponent(q)}%25&limit=12`;
+    const url = `${SUPABASE_URL}/rest/v1/xxi_movies?select=*&title=ilike.%25${encodeURIComponent(q)}%25&limit=50`;
     const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
     if (!res.ok) throw new Error('Supabase search HTTP ' + res.status);
     const list = await res.json();
@@ -601,16 +603,23 @@ function initRecommendationsPage() {
   }
 
   async function getGramediaProducts() {
-    const url = `${SUPABASE_URL}/rest/v1/gramedia_products?select=*&order=id.asc&limit=100`;
+    const url = `${SUPABASE_URL}/rest/v1/gramedia_products?select=*&order=id.asc&limit=200`;
     const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
     if (!res.ok) throw new Error('Supabase Gramedia HTTP ' + res.status);
     const list = await res.json();
-    return (Array.isArray(list) ? list : []).slice(0, 6).map(mapGramedia);
+    const seen = new Set(); const unique = [];
+    for (const p of (Array.isArray(list) ? list : [])) {
+      const key = (p.title || '').toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key); unique.push(p);
+      if (unique.length >= MIN_ITEMS) break;
+    }
+    return unique.map(mapGramedia);
   }
 
   async function searchGramedia(query) {
     const q = query.trim(); if (!q) return [];
-    const url = `${SUPABASE_URL}/rest/v1/gramedia_products?select=*&title=ilike.%25${encodeURIComponent(q)}%25&limit=8`;
+    const url = `${SUPABASE_URL}/rest/v1/gramedia_products?select=*&title=ilike.%25${encodeURIComponent(q)}%25&limit=50`;
     const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } });
     if (!res.ok) throw new Error('Supabase Gramedia search HTTP ' + res.status);
     const list = await res.json();
@@ -618,7 +627,7 @@ function initRecommendationsPage() {
   }
 
   async function searchWikiFilms(query) {
-    const url = `https://id.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(query + ' film')}&gsrlimit=6&prop=pageimages|extracts|info&piprop=thumbnail&pithumbsize=400&pilicense=any&exintro=1&explaintext=1&exsentences=2&exlimit=6&inprop=url`;
+    const url = `https://id.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(query + ' film')}&gsrlimit=20&prop=pageimages|extracts|info&piprop=thumbnail&pithumbsize=400&pilicense=any&exintro=1&explaintext=1&exsentences=2&exlimit=20&inprop=url`;
     const data = await getJson(url, 6000);
     return Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index).map(p => ({
       title: p.title, creator: 'Film Indonesia · Wikipedia', note: (p.extract || 'Film Indonesia.').slice(0, 140),
@@ -627,7 +636,7 @@ function initRecommendationsPage() {
   }
 
   async function getWikiIndonesianFilms() {
-    const url = `https://id.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=categorymembers&gcmtitle=Kategori:Film_Indonesia&gcmtype=page&gcmlimit=6&prop=pageimages|extracts|info&piprop=thumbnail&pithumbsize=400&pilicense=any&exintro=1&explaintext=1&exsentences=2&exlimit=6&inprop=url`;
+    const url = `https://id.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=categorymembers&gcmtitle=Kategori:Film_Indonesia&gcmtype=page&gcmlimit=20&prop=pageimages|extracts|info&piprop=thumbnail&pithumbsize=400&pilicense=any&exintro=1&explaintext=1&exsentences=2&exlimit=20&inprop=url`;
     const data = await getJson(url, 6000);
     return Object.values(data.query?.pages || {}).map(p => ({
       title: p.title, creator: 'Film Indonesia · Wikipedia', note: (p.extract || 'Film Indonesia.').slice(0, 140),
@@ -637,7 +646,7 @@ function initRecommendationsPage() {
 
   async function searchShows(query) {
     const data = await getJson(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`, 6000);
-    return data.slice(0, 6).map(item => {
+    return data.slice(0, 20).map(item => {
       const show = item.show;
       return {
         title: show.name,
@@ -650,13 +659,13 @@ function initRecommendationsPage() {
   }
 
   async function getPopularShows() {
-    try { const xxi = await getXXIMovies(); if (xxi.length) return xxi; } catch (e) { console.warn('XXI gagal:', e.message); }
+    try { const xxi = await getXXIMovies(); if (xxi.length >= MIN_ITEMS) return xxi.slice(0, MIN_ITEMS); } catch (e) { console.warn('XXI gagal:', e.message); }
     let items = [];
     try { items = await getWikiIndonesianFilms(); } catch (e) { console.warn('Wiki gagal:', e.message); }
-    if (items.length < 4) {
+    if (items.length < MIN_ITEMS) {
       try {
         const data = await getJson('https://api.tvmaze.com/shows?page=0', 6000);
-        const tv = data.slice(0, 6).map(show => ({
+        const tv = data.slice(0, 25).map(show => ({
           title: show.name,
           creator: (show.network?.name || show.webChannel?.name || 'TV Show') + ' · TVMaze',
           note: show.summary ? show.summary.replace(/<[^>]+>/g, '').slice(0, 120) + '...' : 'Tidak ada deskripsi.',
@@ -667,11 +676,11 @@ function initRecommendationsPage() {
       } catch (e) { console.warn('TVMaze gagal:', e.message); }
     }
     if (!items.length) items = FALLBACK_FILMS.map(f => ({ ...f }));
-    return items.slice(0, 6);
+    return items.slice(0, MIN_ITEMS);
   }
 
   async function searchPlaces(query) {
-    const data = await getJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=id&limit=8&accept-language=id&q=${encodeURIComponent(query)}`, 6000);
+    const data = await getJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=id&limit=20&accept-language=id&q=${encodeURIComponent(query)}`, 6000);
     return data.filter(p => p.name).map(p => {
       const address = p.display_name.split(', ').slice(1, 4).join(', ');
       return {
@@ -732,18 +741,18 @@ function initRecommendationsPage() {
           items = FALLBACK_FILMS.filter(f => f.title.toLowerCase().includes(q)).map(f => ({ ...f }));
         }
         if (id !== searchId) return;
-        showResults(items.slice(0, 10));
+        showResults(items.slice(0, 20));
       } else if (cat === 'Kuliner') {
         const items = await searchPlaces(query);
         if (id !== searchId) return;
-        showResults(items);
+        showResults(items.slice(0, 20));
       } else if (cat === 'Musik') {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=5`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=25`);
         const data = await res.json();
         if (id !== searchId) return;
         if (!data.results?.length) { apiStatus.textContent = 'Tidak ditemukan.'; return; }
         apiStatus.textContent = 'Klik salah satu hasil untuk mengisi otomatis:';
-        apiResults.innerHTML = data.results.map((track, idx) => `
+        apiResults.innerHTML = data.results.slice(0, 20).map((track, idx) => `
           <button type="button" class="api-item" data-idx="${idx}">
             <img src="${escapeHTML(track.artworkUrl100 || '')}" alt="" />
             <div>
@@ -769,7 +778,7 @@ function initRecommendationsPage() {
         try { items = await searchGramedia(query); } catch (e) { console.warn('Gramedia search gagal:', e.message); }
         if (!items.length) {
           try {
-            const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5`);
+            const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=25`);
             const data = await res.json();
             if (id !== searchId) return;
             if (!data.docs?.length) { apiStatus.textContent = 'Tidak ditemukan.'; return; }
@@ -783,7 +792,7 @@ function initRecommendationsPage() {
           } catch (e) { console.warn('Open Library gagal:', e.message); }
         }
         if (id !== searchId) return;
-        showResults(items.slice(0, 8));
+        showResults(items.slice(0, 20));
       }
     } catch (e) {
       if (id !== searchId) return;
@@ -848,8 +857,15 @@ function initRecommendationsPage() {
     'Film & Serial': getPopularShows,
     'Musik': async () => {
       try {
-        const data = await getJson('https://itunes.apple.com/search?term=indonesia&country=id&media=music&entity=song&limit=6', 6000);
-        return data.results.map(t => ({
+        const data = await getJson('https://itunes.apple.com/search?term=indonesia&country=id&media=music&entity=song&limit=25', 6000);
+        const seen = new Set(); const unique = [];
+        for (const t of (data.results || [])) {
+          const key = (t.trackName || '').toLowerCase();
+          if (!key || seen.has(key)) continue;
+          seen.add(key); unique.push(t);
+          if (unique.length >= MIN_ITEMS) break;
+        }
+        return unique.map(t => ({
           title: t.trackName, creator: t.artistName,
           note: [t.primaryGenreName, t.collectionName].filter(Boolean).join(' · '),
           cover: (t.artworkUrl100 || '').replace('100x100', '400x400'),
@@ -859,10 +875,17 @@ function initRecommendationsPage() {
     },
     'Kuliner': () => (myPosition ? searchNearby(myPosition) : searchPlaces('restoran Jakarta')),
     'Buku & Komik': async () => {
-      try { const items = await getGramediaProducts(); if (items.length) return items; } catch (e) { console.warn('Gramedia gagal:', e.message); }
+      try { const items = await getGramediaProducts(); if (items.length >= MIN_ITEMS) return items.slice(0, MIN_ITEMS); } catch (e) { console.warn('Gramedia gagal:', e.message); }
       try {
-        const data = await getJson('https://openlibrary.org/search.json?q=language%3Aind&limit=6', 6000);
-        return data.docs.map(d => ({
+        const data = await getJson('https://openlibrary.org/search.json?q=language%3Aind&limit=25', 6000);
+        const seen = new Set(); const unique = [];
+        for (const d of (data.docs || [])) {
+          const key = (d.title || '').toLowerCase();
+          if (!key || seen.has(key)) continue;
+          seen.add(key); unique.push(d);
+          if (unique.length >= MIN_ITEMS) break;
+        }
+        return unique.map(d => ({
           title: d.title, creator: (d.author_name || []).join(', '),
           note: d.first_publish_year ? `Terbit pertama ${d.first_publish_year}.` : 'Rekomendasi bacaan.',
           cover: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '',
@@ -893,7 +916,7 @@ function initRecommendationsPage() {
         if (cache && Date.now() - cache.time < 86400000) items = cache.items;
       } catch {}
       if (!items) {
-        try { items = (await source()).slice(0, 6); } catch (e) { console.warn(category, 'feed gagal:', e.message); return; }
+        try { items = (await source()).slice(0, MIN_ITEMS); } catch (e) { console.warn(category, 'feed gagal:', e.message); return; }
         if (items.length) { try { localStorage.setItem(key, JSON.stringify({ time: Date.now(), items })); } catch {} }
       }
       if (run !== feedRun) return;
