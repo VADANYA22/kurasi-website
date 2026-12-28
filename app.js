@@ -5,8 +5,6 @@ const SUPABASE_URL = 'https://jlfdfieedcmopyqyitqz.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsZmRmaWVlZGNtb3B5cXlpdHF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODM5MDEsImV4cCI6MjExMzg1OTkwMX0.ajbJ4f3SZzJbgv1G3zh2sF_0Fd2HOHMRhRxpsN5eSfQ';
 const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1586663262366343188/Jt8IVoyDA_S0d1HrS4IARFAflXAkjFu8AVuwFU6A1ypJ9vx7PVYxLq4bfJrlvHYTovsx';
 
-// === VERSI & CHANGELOG ===
-// Ubah APP_VERSION setiap kali menambah fitur baru, lalu tambahkan entri di CHANGELOG
 const APP_VERSION = '1.4.2';
 
 const CHANGELOG = [
@@ -20,7 +18,8 @@ const CHANGELOG = [
       'Menambahkan kejutan Tahun Baru 2027 (overlay + confetti).',
       'Minimal 20 item untuk Film, Novel, Musik, dan Tempat Liburan.',
       'Fitur laporan masalah ke Discord Webhook.',
-      'Halaman radio tanpa fitur promo, ditambah KIS 95.1 FM dan perbaikan stream Gen FM.'
+      'Halaman radio tanpa fitur promo, ditambah KIS 95.1 FM dan perbaikan stream Gen FM.',
+      'Sinkronisasi stasiun radio tambahan ke Supabase (lintas perangkat).'
     ]
   },
   {
@@ -58,6 +57,7 @@ let currentProfile = null;
 let authInitialized = false;
 
 const MIN_ITEMS = 20;
+const ST_SUPABASE_TABLE = 'radio_stations';
 
 const CATEGORIES = ['Semua', 'Film & Serial', 'Musik', 'Kuliner', 'Buku & Komik', 'Tempat Liburan', 'Lainnya'];
 const MOODS = ['Semua', 'Pop Hits', 'Adult Contemporary', 'Lainnya'];
@@ -1170,7 +1170,61 @@ function initRecommendationsPage() {
   loadFeed();
 }
 
-/* === RADIO (tanpa fitur promo) === */
+/* === RADIO + SINKRONISASI SUPABASE === */
+async function fetchStationsFromSupabase() {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${ST_SUPABASE_TABLE}?select=*&order=created_at.asc`, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+async function insertStationToSupabase(st) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${ST_SUPABASE_TABLE}`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation'
+    },
+    body: JSON.stringify({
+      id: st.id,
+      name: st.name,
+      freq: st.freq,
+      mood: st.mood,
+      region: st.region,
+      desc: st.desc,
+      favorite: Boolean(st.favorite),
+      urls: st.urls,
+      username: st.username || ''
+    })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+
+async function updateStationInSupabase(st) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${ST_SUPABASE_TABLE}?id=eq.${encodeURIComponent(st.id)}`, {
+    method: 'PATCH',
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      favorite: Boolean(st.favorite),
+      name: st.name,
+      freq: st.freq,
+      mood: st.mood,
+      region: st.region,
+      desc: st.desc,
+      urls: st.urls
+    })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+}
+
 function initRadioPage() {
   let stations = loadList(ST_STORAGE_KEY, DEFAULT_STATIONS);
   stations.forEach(st => {
@@ -1309,7 +1363,12 @@ function initRadioPage() {
     stationGrid.querySelectorAll('[data-stfav]').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = stations.find(s => s.id === btn.dataset.stfav);
-        if (target) { target.favorite = !target.favorite; saveStations(); renderStations(); }
+        if (target) {
+          target.favorite = !target.favorite;
+          saveStations();
+          renderStations();
+          updateStationInSupabase(target).catch(e => console.warn('Gagal update favorit Supabase:', e.message));
+        }
       });
     });
   }
@@ -1341,7 +1400,7 @@ function initRadioPage() {
     if (!currentUser) { openAuthModal(); return; }
     const mood = document.getElementById('stMood').value;
     const region = document.getElementById('stRegion')?.value || 'Lainnya';
-    stations.push({
+    const newStation = {
       id: 'st-' + Date.now(),
       name: document.getElementById('stName').value.trim(),
       freq: document.getElementById('stFreq').value.trim(),
@@ -1350,10 +1409,40 @@ function initRadioPage() {
       favorite: false,
       urls: [document.getElementById('stUrl').value.trim()],
       username: currentProfile?.username || currentUser.email || 'user'
-    });
+    };
+    stations.push(newStation);
     saveStations(); renderMoods(); renderRegions(); renderStations();
     stModal.classList.remove('open');
+
+    insertStationToSupabase(newStation)
+      .catch(e => console.warn('Gagal sinkron stasiun ke Supabase:', e.message));
   });
+
+  // Muat stasiun tambahan dari Supabase (lintas perangkat)
+  fetchStationsFromSupabase().then(remote => {
+    if (!Array.isArray(remote) || !remote.length) return;
+    const seen = new Set(stations.map(s => s.id));
+    let added = false;
+    remote.forEach(r => {
+      if (!r.id || seen.has(r.id)) return;
+      stations.push({
+        id: r.id,
+        name: r.name,
+        freq: r.freq,
+        mood: r.mood || 'Lainnya',
+        region: r.region || 'Lainnya',
+        desc: r.desc || '',
+        favorite: Boolean(r.favorite),
+        urls: Array.isArray(r.urls) ? r.urls : (r.urls ? [r.urls] : []),
+        username: r.username || 'user'
+      });
+      added = true;
+    });
+    if (added) {
+      saveStations();
+      renderStations();
+    }
+  }).catch(e => console.warn('Gagal memuat stasiun Supabase:', e.message));
 
   renderMoods();
   renderRegions();
